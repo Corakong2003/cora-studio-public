@@ -1,0 +1,40 @@
+/* AP034: restore full-route ownership; pool art and motion remain unchanged. */
+html.site-integrated.site-intro .stage > .obsession { visibility:visible;pointer-events:none; }
+html.site-integrated.site-intro .stage > .obsession:has(#helmet.ready) {pointer-events:auto;}
+html.site-integrated.site-intro .obsession {clip-path:none!important;}
+html.site-integrated.site-intro #helmet {transform:translate(calc(var(--work-move,0)*6vw),0) scale(calc(1 - var(--work-move,0)*.23))!important;opacity:var(--work-helmet,1)!important;}
+html.site-integrated.site-intro .work {visibility:hidden!important;pointer-events:none;}
+html.site-integrated.site-intro .pool-scroll-cue {visibility:hidden;}
+html.site-integrated.reduced .about {position:absolute;inset:0;}
+html.site-integrated.reduced:not(.site-reduced-about) .about {visibility:hidden;}
+html.site-integrated.reduced.site-reduced-about .stage>.obsession {display:none!important;visibility:hidden!important;}
+html.site-integrated.reduced .stage>.obsession {position:absolute;inset:0;}
+
+/* AP068: two equal website cards, read in the existing detail panel. */
+html.pool-demo .work[data-active="3"] .pool-story .work-preview {height:auto;min-height:0;max-height:none;}
+html.pool-demo .work[data-active="3"] .work-preview-crop {position:relative;overflow:visible;}
+html.pool-demo .work[data-active="3"] .content-websites {position:relative;inset:auto;transform:none;overflow:visible;}
+.world-cora.content-websites {background:transparent;}
+.content-websites .website-list {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,36px);}
+.website-card {display:flex;flex-direction:column;overflow:hidden;border:1px solid #d8dff2;border-radius:18px;background:#fff;color:#153de0;text-decoration:none;transition:border-color .2s;}
+.website-card:hover {border-color:#173aff;}
+.website-card:focus-visible {outline:3px solid #173aff;outline-offset:4px;}
+.website-card>img {display:block;width:100%;height:clamp(150px,23vh,230px);object-fit:cover;object-position:center 85%;border-bottom:1px solid #e4e8f2;}
+.website-card-copy {display:flex;flex-direction:column;flex:1;padding:clamp(16px,1.6vw,24px);}
+.website-card small {font:11px/1.5 Arial,sans-serif;letter-spacing:.06em;color:#65718d;}
+.website-card h4 {font:700 clamp(20px,2vw,30px)/1.2 Arial,sans-serif;letter-spacing:-.03em;margin:12px 0;}
+.website-card p {font:15px/1.65 Arial,sans-serif;color:#414b60;margin:0 0 22px;}
+.website-card .website-visit {display:block;margin-top:auto;font:700 14px/1.5 Arial,sans-serif;}
+html.pool-demo .pool-story .skills-list {overscroll-behavior:auto;}
+@media(max-width:600px){
+ .content-websites .website-list {grid-template-columns:1fr;gap:20px;}
+ .website-card h4 {font-size:22px;}.website-card p {font-size:14px;}
+}
+
+@media(max-width:600px){
+ html.pool-demo .pool-story .world-skills .skills-symbol {display:none;}
+ html.pool-demo .pool-story .world-skills .skills-list {left:18px;right:18px;width:auto;top:60px;bottom:42px;}
+ html.pool-demo .pool-story .world-skills .skills-list>a>span {font-size:12px;line-height:1.6;padding:7px 0;}
+ html.pool-demo .pool-story .world-skills .skills-list strong {font-size:14px;}
+ html.pool-demo .pool-story .world-skills .skills-list small {font-size:9px;}
+}

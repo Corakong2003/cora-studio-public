@@ -1,0 +1,22 @@
+/* Content fit only: approved scene positions, motion and composition stay intact. */
+.about-copy p + p { margin-top:.8em; }
+.about-copy p { font-size:clamp(11px,1vw,15px); line-height:1.4; }
+.helmet-annotation { max-width:min(280px,calc(100vw - 32px)); }
+.helmet-annotation span { white-space:normal; }
+.work-details .content-secondary { font-size:10px; margin-top:4px; }
+.skills-list { top:17%; }
+.skills-list > a,.skills-list > .skill-unavailable { display:block; padding:1.2vh 0; color:inherit; font-size:9px; text-decoration:none; border-bottom:1px solid #c0c9ec; }
+.skills-list small,.skills-list strong,.skills-list > a > span,.skills-list > .skill-unavailable > span { display:block; padding:0; border:0; font-size:9px; line-height:1.35; }
+.skills-list small { font-size:7px; }
+.skills-list strong { margin:3px 0; }
+.skills-list a:hover strong { text-decoration:underline; }
+.skills-list a:focus-visible { outline:1px solid currentColor; outline-offset:3px; }
+.work:not([inert]) .work-world[aria-hidden="false"] .skills-list a { pointer-events:auto; }
+.now-building dd { font-size:clamp(24px,2.4vw,34px); }
+.now-writing dd { overflow-wrap:break-word; }
+@media(max-width:720px) {
+ .skills-list { overflow-y:auto; max-height:72%; }
+ .work-details span { font-size:9px; }
+ .work-details .content-secondary { font-size:8px; }
+ .about-copy p { font-size:12px; }
+}

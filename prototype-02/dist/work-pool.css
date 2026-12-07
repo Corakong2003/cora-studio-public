@@ -1,0 +1,410 @@
+/* AP-022: scoped, isolated WORK exploration. All baseline assets stay untouched. */
+html.pool-demo { background:#f5f6fb; overflow:hidden; }
+html.pool-demo body { overflow:hidden; background:#f5f6fb; }
+html.pool-demo .journey { height:1200vh !important; }
+html.pool-demo .stage { position:fixed !important; inset:0 !important; height:100dvh !important; min-height:0 !important; overflow:visible !important; }
+/* Full route retains the original Opening/About layer stack. */
+html:not(.site-intro).pool-demo .micro-header { color:#1437ff; mix-blend-mode:normal; }
+html.pool-demo .work { position:fixed !important; inset:0 !important; width:100% !important; height:100dvh !important; padding:0 !important; visibility:visible !important; opacity:1 !important; overflow:visible; pointer-events:auto; background:#f5f6fb; }
+html.pool-demo .work-heading { left:4vw; right:4vw; top:14vh; opacity:1; align-items:center; overflow:visible; }
+html.pool-demo .work-heading h2 { font-size:clamp(28px,3.4vw,52px); font-weight:800; letter-spacing:-.055em; }
+html.pool-demo .work-heading h2 span { font-size:11px; font-weight:500; letter-spacing:.04em; margin-left:20px; color:#717b99; }
+html.pool-demo .work-count { opacity:1; font-size:10px; letter-spacing:.08em; color:#50639d; }
+html.pool-demo .work-rail,html.pool-demo .work-stop { display:none !important; }
+.pool-deck { position:absolute; left:4vw; right:4vw; top:24vh; bottom:20vh; transition:right .8s cubic-bezier(.2,.75,.15,1); }
+.pool-rim { position:absolute; inset:0; border-radius:34px; padding:20px; background:linear-gradient(145deg,#ffffff,#e6ebf6); box-shadow:0 3px 0 #d3dced,0 9px 0 -3px #e8edf6,0 24px 35px -28px #4c6da1; }
+.pool-rim::before { content:""; position:absolute; inset:8px; border:1px solid #dfe7f4; border-radius:28px; pointer-events:none; }
+.pool-water { position:absolute; inset:20px; overflow:hidden; border-radius:18px; background:linear-gradient(145deg,#72bfff,#4584ed 50%,#2863d1); box-shadow:inset 0 8px 13px #0c3e8c52,inset 0 -1px 0 #fff9; }
+.pool-water::before { content:""; position:absolute; inset:0; background-image:linear-gradient(#cee9ff39 1px,transparent 1px),linear-gradient(90deg,#cee9ff39 1px,transparent 1px); background-size:36px 36px; transform:scale(1.06) skewY(-1deg); }
+.pool-water canvas { width:100%; height:100%; display:block; opacity:.82; }
+.pool-lane { position:absolute; left:12%; right:12%; top:50%; height:2px; background:repeating-linear-gradient(90deg,#174e9e50 0 13px,transparent 13px 22px); transform:rotate(-6deg); opacity:.25; pointer-events:none; }
+.pool-depth { position:absolute; left:34px; top:7px; color:#6981a5; font:8px/1 monospace; letter-spacing:.1em; }
+.pool-depth:last-child { left:auto; right:32px; top:auto; bottom:6px; }
+.pool-token { --angle:-7deg; --delay:0s; position:absolute; left:var(--x); top:var(--y); width:160px; height:180px; padding:0; margin:0; transform:translate(-50%,-45%); border:0; background:none; color:#153a81; text-align:center; cursor:pointer; -webkit-tap-highlight-color:transparent; z-index:1; transition:left .8s cubic-bezier(.2,.75,.15,1),top .8s cubic-bezier(.2,.75,.15,1),width .8s,height .8s; }
+.pool-float { position:relative; display:block; width:120px; height:116px; margin:auto; transform:rotate(var(--angle)); animation:pool-bob 6s ease-in-out var(--delay) infinite; transition:filter .25s; filter:drop-shadow(9px 17px 5px #103f9340); }
+.pool-token:hover .pool-float,.pool-token:focus-visible .pool-float { filter:drop-shadow(9px 24px 8px #103f9350); }
+.pool-token:focus-visible { outline:2px solid #fff; outline-offset:9px; border-radius:16px; }
+.pool-token::after { content:""; position:absolute; top:84px; left:50%; width:136px; height:46px; border-radius:50%; border:1px solid #e0f8ffa6; transform:translateX(-50%) rotate(-8deg); box-shadow:0 0 0 7px #e0f8ff16,0 0 0 15px #e0f8ff10; pointer-events:none; }
+.pool-token-label { position:relative; display:inline-flex; gap:9px; align-items:center; margin-top:12px; padding:7px 11px; border:1px solid #ffffff9c; border-radius:30px; color:#12376c; background:#e8f7ffdb; box-shadow:0 3px 7px #10459215; font:650 12px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; white-space:nowrap; }
+.pool-token-label small { font-size:8px; color:#4f779d; }
+.pool-token[aria-pressed=true] .pool-token-label { background:#1437ff; color:white; border-color:#1437ff; }
+.pool-token[aria-pressed=true] .pool-token-label small { color:#d4dcff; }
+@keyframes pool-bob { 0%,100% { transform:translateY(0) rotate(var(--angle)); } 50% { transform:translateY(-8px) rotate(calc(var(--angle) + 4deg)); } }
+/* Code-native objects: enamel research island, identity badge, browser, toolbox. */
+.pool-city { width:118px; height:100px; left:1px; top:10px; border-radius:19px; background:linear-gradient(150deg,#fcfdff,#dbeafa); border:1px solid #fff; box-shadow:0 6px 0 #8cb0d8,0 7px 0 #6a95c5; transform:rotateX(18deg); }
+.pool-city .city-ground { position:absolute; width:85px; height:57px; left:17px; bottom:11px; background:linear-gradient(45deg,#b5dcd8,#d8eeea); transform:skewY(-9deg); border-radius:8px; }
+.pool-city i { position:absolute; display:block; width:22px; height:45px; background:repeating-linear-gradient(0deg,transparent 0 9px,#648aa4 9px 11px),linear-gradient(90deg,#e3ecf3 64%,#8caac5 64%); border:1px solid #e7f2ff; border-radius:3px 3px 0 0; transform:skewY(-8deg); bottom:28px; left:32px; }
+.pool-city i:nth-of-type(2){left:57px;height:62px;width:27px;background:repeating-linear-gradient(0deg,transparent 0 11px,#5d91b4 11px 14px),linear-gradient(90deg,#c6e8f6 65%,#749fbc 65%)}
+.pool-city i:nth-of-type(3){left:84px;height:29px;width:17px}
+.pool-city b { position:absolute; left:11px; bottom:13px; height:22px;width:13px;border-radius:50%;background:#6d9d93;box-shadow:5px -8px 0 #96c3ac; }
+.pool-badge { height:116px; width:116px; background:linear-gradient(145deg,#fff,#c7dfff); border-radius:50%; border:6px solid #fff; box-shadow:0 6px 0 #a8c7eb,inset 0 0 0 1px #c0d9f4; overflow:hidden; }
+.pool-badge img { position:absolute; width:111px; height:111px; object-fit:contain; top:0; left:-3px; }
+.pool-browser { height:91px;width:131px; top:13px; left:-5px; border:5px solid #e9f0ff; border-radius:10px; background:#1647fa; box-shadow:0 6px 0 #91b1de; }
+.pool-browser::before { content:"● ● ●"; position:absolute; top:-1px; left:-1px; right:-1px; height:15px; padding-left:6px; border-radius:5px 5px 0 0; text-align:left; background:#e9f0ff; font:6px/14px sans-serif; letter-spacing:1px; color:#94acd4; }
+.pool-browser strong { position:absolute; inset:24px 0 0; color:white; font:900 30px/.95 Arial,sans-serif; letter-spacing:-2px; }
+.pool-browser strong span { display:block; margin-top:8px; font-size:5px; font-weight:500;letter-spacing:1px; }
+.pool-toolbox { width:115px;height:77px; top:27px; left:3px; border:2px solid #e5eeff; border-radius:10px 10px 14px 14px; background:linear-gradient(135deg,#f5f8ff,#bfd5f9); box-shadow:0 7px 0 #79a2d8; }
+.pool-toolbox::before { content:""; position:absolute; left:33px; top:-26px; width:45px;height:27px; border:8px solid #b9d1f6; border-bottom:0; border-radius:11px 11px 0 0; box-shadow:inset 0 2px 0 #f3f7ff; }
+.pool-toolbox::after { content:""; position:absolute; left:0;right:0;top:24px;border-top:2px solid #aac3e6; }
+.pool-toolbox b { position:absolute; top:17px;left:45px; z-index:1; background:#1437ff; border:2px solid #92b6f5;border-radius:4px;width:22px;height:24px;color:#fff;font:600 10px/20px monospace; }
+.pool-caption { position:absolute; left:4vw; bottom:12.5vh; color:#79849d; font:11px/1.6 -apple-system,sans-serif; letter-spacing:.015em; }
+.pool-caption strong { display:block; color:#163fc1;font-size:15px; font-weight:500; margin-bottom:3px; }
+.pool-return { position:absolute; top:18.7vh; left:4vw; border:0;background:none;padding:4px 0;color:#2343ac;font:500 11px/1.5 -apple-system,sans-serif; cursor:pointer; visibility:hidden;opacity:0;transition:opacity .2s; }
+.pool-return:focus-visible { outline:2px solid #1437ff;outline-offset:4px; }
+.pool-story { position:absolute; left:35vw; right:4vw; top:24vh; bottom:15vh; padding:0 8px 18px 0; overflow-y:auto; overscroll-behavior:auto; visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .35s .15s,transform .5s .15s; scrollbar-width:thin;scrollbar-color:#c6d2ed transparent; }
+html.pool-demo .pool-story .work-titles { position:relative; inset:auto; width:auto; height:auto; margin-bottom:18px; }
+html.pool-demo .pool-story .work-active-title { position:relative; inset:auto; font-size:clamp(25px,3vw,44px); line-height:1.05;letter-spacing:-.045em;opacity:1;transform:none;display:none; }
+html.pool-demo .pool-story .work-active-title span { font-size:9px; letter-spacing:.08em; margin-top:10px; }
+html.pool-demo .pool-story .work-active-title[aria-hidden=false] { display:block; }
+html.pool-demo .pool-story .work-preview { position:relative; inset:auto; width:auto;height:36vh; min-height:260px;max-height:420px; margin-top:27px;border:0; }
+html.pool-demo .pool-story .work-preview-crop { position:absolute;inset:0;overflow:hidden;display:block; }
+html.pool-demo .pool-story .work-world { position:absolute;inset:0;height:100%;transform:none;display:none;opacity:1;clip-path:none; }
+html.pool-demo .pool-story .work-world[aria-hidden=false] { display:block; }
+html.pool-demo .pool-story .work-frame-label { opacity:1;top:-17px; font-size:8px; }
+html.pool-demo .pool-story .work-frame-helmet { display:none; }
+html.pool-demo .pool-story .work-details { display:block;position:relative;inset:auto;height:auto;margin-top:22px; }
+html.pool-demo .pool-story .work-details p { display:none; position:relative;inset:auto;opacity:1; line-height:1.5; }
+html.pool-demo .pool-story .work-details p[aria-hidden=false] { display:block; }
+html.pool-demo .pool-story .work-details p>span { margin-top:9px;font-size:15px;line-height:1.65;max-width:64ch; }
+html.pool-demo .pool-story .work-details p>.content-secondary { font-size:13px; }
+html.pool-demo .pool-story .ending { display:none !important; }
+html.pool-demo .work[data-pool-detail=true] .pool-deck { right:70vw; }
+html.pool-demo .work[data-pool-detail=true] .pool-rim { padding:12px;border-radius:25px; }
+html.pool-demo .work[data-pool-detail=true] .pool-water { inset:12px;border-radius:15px; }
+html.pool-demo .work[data-pool-detail=true] .pool-token { left:50%; top:calc(14% + var(--i)*24%);width:100%;height:72px;transform:translate(-50%,-50%); display:flex;align-items:center;justify-content:center;gap:12px; }
+html.pool-demo .work[data-pool-detail=true] .pool-float { flex:0 0 120px;margin:0 -35px; transform:scale(.47) rotate(var(--angle));animation:none; }
+html.pool-demo .work[data-pool-detail=true] .pool-token::after { display:none; }
+html.pool-demo .work[data-pool-detail=true] .pool-token-label { margin:0;font-size:10px;padding:6px 8px;gap:5px; }
+html.pool-demo .work[data-pool-detail=true] .pool-depth { display:none; }
+html.pool-demo .work[data-pool-detail=true] .pool-caption { opacity:0;pointer-events:none; }
+html.pool-demo .work[data-pool-detail=true] .pool-story { visibility:visible;opacity:1;transform:none; }
+html.pool-demo .work[data-pool-detail=true] .pool-return { visibility:visible;opacity:1; }
+html.pool-demo.reduced .pool-float,html.pool-demo .work[data-pool-paused=true] .pool-float { animation:none; }
+html.pool-demo.reduced .pool-deck,html.pool-demo.reduced .pool-token,html.pool-demo.reduced .pool-story { transition:none; }
+@media(max-width:850px) {
+ .pool-token { width:130px; }.pool-float{scale:.85}.pool-token-label{font-size:10px}
+ html.pool-demo .work[data-pool-detail=true] .pool-token { flex-direction:column;gap:0;height:95px; }
+ html.pool-demo .work[data-pool-detail=true] .pool-float { height:116px;flex-basis:50px; transform-origin:center top; margin:0; }
+ html.pool-demo .work[data-pool-detail=true] .pool-token-label { margin-top:2px; }
+}
+@media(max-width:600px) {
+ html.pool-demo .work-heading { top:15vh;left:5vw;right:5vw; }
+ html.pool-demo .work-heading h2 { font-size:32px; }.work-heading h2 span{display:none}.work-count{display:none}
+ .pool-deck { left:5vw;right:5vw;top:24vh;bottom:20vh; }
+ .pool-rim { border-radius:25px; }.pool-water{inset:14px;border-radius:16px}
+ .pool-token { left:var(--mx);top:var(--my);width:130px;height:140px; }
+ .pool-float { scale:.7;height:106px; }.pool-token-label{margin-top:-5px;font-size:10px;gap:5px;padding:6px 9px;}
+ .pool-token::after{top:77px;width:90px;height:25px;box-shadow:0 0 0 6px #e0f8ff16}
+ .pool-caption { left:5vw;bottom:12.5vh;font-size:10px; }.pool-caption strong{font-size:13px}
+ .pool-return { top:20vh;left:5vw; }
+ html.pool-demo .work[data-pool-detail=true] .pool-deck { left:5vw;right:5vw;top:25vh;bottom:auto;height:88px; }
+ html.pool-demo .work[data-pool-detail=true] .pool-token { left:calc(13% + var(--i)*24.5%);top:50%;width:23%;height:75px;gap:0; }
+ html.pool-demo .work[data-pool-detail=true] .pool-float { display:none; }
+ html.pool-demo .work[data-pool-detail=true] .pool-token-label { white-space:normal;flex-direction:column;font-size:9px;padding:7px 3px;border-radius:9px;background:#e8f7ffec;width:90%;min-height:43px;justify-content:center; }
+ html.pool-demo .work[data-pool-detail=true] .pool-token[aria-pressed=true] .pool-token-label{background:#1437ff}
+ .pool-story { left:5vw;right:5vw;top:calc(25vh + 108px);bottom:15vh;padding-right:0; }
+ html.pool-demo .pool-story .work-active-title { font-size:27px; }
+ html.pool-demo .pool-story .work-preview { height:270px;min-height:270px; }
+ html.pool-demo .pool-story .work-details p>span { font-size:14px; }
+ html.pool-demo .pool-story .work-details p>.content-secondary{font-size:12px}
+ html.pool-demo .pool-story .research-sheet h4{font-size:29px;}.pool-story .research-top{font-size:8px}
+ html.pool-demo .pool-story .skills-symbol{font-size:72px}.pool-story .skills-list{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.pool-float{animation:none}.pool-deck,.pool-token,.pool-story{transition:none}}
+
+/* Keep every tool description above the original preview footer. */
+html.pool-demo .work[data-active="4"] .pool-story .work-preview { height:420px;min-height:420px;max-height:none; }
+html.pool-demo .pool-story .skills-list { top:18%;bottom:44px;max-height:none;overflow-y:auto;padding-right:5px;scrollbar-width:thin; }
+html.pool-demo .pool-story .skills-list>a,html.pool-demo .pool-story .skills-list>.skill-unavailable { padding:12px 0; }
+.pool-badge { left:0;top:0; }
+
+html.pool-demo .pool-story .work-titles { display:block; }
+@media(max-width:600px) {
+ html.pool-demo .work[data-active="4"] .pool-story .work-preview { height:540px;min-height:540px; }
+ html.pool-demo .pool-story .skills-list { top:60px;bottom:42px;width:55%;right:4%; }
+ html.pool-demo .pool-story .skills-list strong { font-size:12px;line-height:1.45; }
+ html.pool-demo .pool-story .skills-list>a>span { font-size:11px;line-height:1.5; }
+ html.pool-demo .pool-story .skills-list small { font-size:8px;line-height:1.5; }
+}
+/* Reduced preference changes motion, not the isolated navigation layout. */
+html.pool-demo .work-heading { position:absolute; }
+/* AP023 v2: softer, deeper pool and a real reversible Helmet entry. */
+html.pool-demo.pool-v2 { overflow-y:auto;scrollbar-width:none; }
+html.pool-demo.pool-v2 body { overflow:visible; }
+html.pool-demo.pool-v2::-webkit-scrollbar { display:none; }
+html.pool-demo.pool-v2 .journey { height:815vh !important; }
+html:not(.site-intro).pool-demo.pool-v2 .stage > .obsession { display:block !important; position:absolute;inset:0; opacity:var(--pool-helmet,1);visibility:visible !important;clip-path:none !important;pointer-events:var(--helmet-input,auto); }
+html:not(.site-intro).pool-demo.pool-v2 #helmet { transform:translateY(calc(var(--pool-t,0)*-4vh)) scale(calc(1 + var(--pool-t,0)*.3)) !important; opacity:1 !important; }
+html:not(.site-intro).pool-v2 .obsession-kicker,html:not(.site-intro).pool-v2 .obsession-copy,html:not(.site-intro).pool-v2 #obsession-title { opacity:var(--pool-helmet-copy,1) !important; }
+html.pool-demo.pool-v2 .work { background:transparent; pointer-events:none; }
+html.pool-v2 .work[data-pool-ready=true] { pointer-events:auto; }
+html.pool-v2 .work-heading,html.pool-v2 .pool-caption,html.pool-v2 .pool-depth { display:none !important; }
+html.pool-v2 .pool-deck { left:50%;right:auto;top:16vh;bottom:auto;width:min(86vw,1080px);height:69vh;max-height:720px;transform:translateX(-50%) scale(var(--pool-scale,1));opacity:var(--pool-opacity,0);transition:width .7s cubic-bezier(.2,.75,.15,1),left .7s cubic-bezier(.2,.75,.15,1),height .7s,top .7s; }
+html.pool-v2 .pool-rim { inset:0;padding:0;border:0;border-radius:48px;background:transparent;box-shadow:0 28px 50px -25px #0d297066; }
+html.pool-v2 .pool-rim::before { display:none; }
+html.pool-v2 .pool-water { inset:0;border-radius:48px;background:radial-gradient(ellipse at 28% 22%,#386de2,#1a409c 55%,#11276f);box-shadow:inset 0 1px 2px #aec7ff50,inset 0 0 50px #10206040; }
+html.pool-v2 .pool-water::before { display:none; }
+html.pool-v2 .pool-water canvas { opacity:.78; }
+.pool-bottom-word { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:850 clamp(90px,16vw,218px)/1 Arial,sans-serif;letter-spacing:-.075em;color:#b1ccff30;text-shadow:1px 2px 9px #b4d9ff25;filter:blur(.6px);pointer-events:none;mix-blend-mode:screen;opacity:var(--pool-word,0); }
+html.pool-v2 .pool-token { position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:148px;height:142px;transition:none;opacity:var(--pool-objects,0);touch-action:manipulation; }
+html.pool-v2 .pool-float { display:block;width:130px;height:110px;margin:auto;animation:none;filter:drop-shadow(5px 14px 7px #071c504d);transform:rotate(var(--float-angle,0deg));scale:1; }
+html.pool-v2 .pool-token:hover .pool-float,html.pool-v2 .pool-token:focus-visible .pool-float { filter:drop-shadow(5px 17px 10px #071c5060); }
+html.pool-v2 .pool-token::after { width:104px;height:25px;top:93px;left:50%;border:1px solid #b6deff30;box-shadow:0 0 0 8px #bddfff08;transform:translateX(-50%) rotate(-9deg); }
+html.pool-v2 .pool-token-label { margin-top:5px;background:#d7e9ffed;border:0;box-shadow:none;color:#163981;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s; font-size:11px;pointer-events:none; }
+html.pool-v2 .pool-token:hover .pool-token-label,html.pool-v2 .pool-token:focus-visible .pool-token-label { opacity:1;transform:none; }
+html.pool-v2 .pool-token-label small { display:none; }
+html.pool-v2 .pool-token:focus-visible { outline:2px solid #d6e6ff80;outline-offset:3px;border-radius:35px; }
+.pool-object-svg { display:block;width:100%;height:100%;overflow:visible; }
+.pool-kora-head { width:130px;height:110px;display:block;filter:drop-shadow(0 3px 1px #25254126); }
+.pool-wash { position:fixed;z-index:10;pointer-events:none;left:50%;top:49%;width:150vmax;height:150vmax;border-radius:50%;background:radial-gradient(circle,#244cc4,#17368d 58%,#102d80);transform:translate(-50%,-50%) scale(var(--pool-wash-scale,0));opacity:var(--pool-wash-opacity,0); }
+.pool-scroll-cue { position:fixed;z-index:12;left:50%;bottom:7vh;transform:translateX(-50%);font:11px/1.5 -apple-system,sans-serif;letter-spacing:.05em;color:#6c7eab;opacity:var(--pool-cue,1);pointer-events:none; }
+html.pool-v2 .pool-return { top:12vh;left:5vw; }
+html.pool-v2 .pool-story { top:19vh;bottom:15vh; }
+html.pool-v2 .work[data-pool-detail=true] .pool-deck { left:17%;right:auto;top:20vh;width:24vw;max-width:330px;height:58vh;transform:translateX(-50%); }
+html.pool-v2 .work[data-pool-detail=true] .pool-water { inset:0;border-radius:34px; }
+html.pool-v2 .work[data-pool-detail=true] .pool-rim { padding:0;border-radius:34px; }
+html.pool-v2 .work[data-pool-detail=true] .pool-token { left:50% !important;top:calc(14% + var(--i)*24%) !important;width:100%;height:72px;transform:translate(-50%,-50%);opacity:1; }
+html.pool-v2 .work[data-pool-detail=true] .pool-float { flex:0 0 130px; margin:0 -34px;transform:scale(.48);height:110px; }
+html.pool-v2 .work[data-pool-detail=true] .pool-token-label { opacity:1;transform:none; margin:0; }
+html.pool-v2 .work[data-pool-detail=true] .pool-bottom-word { display:none; }
+html.pool-v2 .work[data-pool-ready=false] .pool-story,html.pool-v2 .work[data-pool-ready=false] .pool-return { visibility:hidden;opacity:0; }
+@media(min-width:1600px) {.pool-bottom-word{font-size:210px}html.pool-v2 .pool-token{scale:1.1} }
+@media(max-width:850px) {html.pool-v2 .work[data-pool-detail=true] .pool-float {flex-basis:45px;margin:0;transform-origin:center top;} }
+@media(max-width:600px) {
+ html.pool-v2 .pool-deck { width:90vw;top:18vh;height:66vh; }
+ html.pool-v2 .pool-water {border-radius:34px}.pool-bottom-word{font-size:95px;transform:translate(-50%,-50%) rotate(-12deg)}
+ html.pool-v2 .pool-token { width:112px;height:122px; }
+ html.pool-v2 .pool-float { width:104px;height:90px;scale:1; }
+ .pool-kora-head {width:104px;height:90px}
+ html.pool-v2 .pool-token::after{top:77px;width:75px;height:20px}
+ html.pool-v2 .pool-token-label {opacity:1;transform:none;margin-top:3px;font-size:9px;padding:5px 7px; }
+ html.pool-v2 .work[data-pool-detail=true] .pool-deck {left:50%;top:23vh;width:90vw;max-width:none;height:80px; }
+ html.pool-v2 .work[data-pool-detail=true] .pool-token {left:calc(13% + var(--i)*24.5%) !important;top:50% !important;width:23%;height:70px; }
+ html.pool-v2 .work[data-pool-detail=true] .pool-token-label {font-size:9px;min-height:40px; }
+ html.pool-v2 .pool-story {top:calc(23vh + 102px);left:5vw;right:5vw; }
+ html.pool-v2 .pool-return {top:17vh;left:5vw; }
+ .pool-scroll-cue {bottom:8vh;font-size:10px; }
+}
+@media(hover:none) {.pool-v2 .pool-token-label{opacity:1;transform:none}}
+html:not(.site-intro).pool-demo.pool-v2.reduced .obsession { height:100vh;min-height:0; }
+html.pool-v2.reduced .pool-deck,html.pool-v2.reduced .pool-token,html.pool-v2.reduced .pool-story { transition:none; }
+.pool-bottom-word { z-index:1; }
+.pool-scroll-cue { border:0;background:none;cursor:pointer;pointer-events:auto;padding:8px 12px; }
+.pool-scroll-cue:focus-visible { outline:2px solid #1437ff;outline-offset:4px; }
+html.pool-v2 .pool-water canvas { position:relative;z-index:0; }
+html.pool-v2 .pool-token { z-index:2; }
+.pool-wash { background:radial-gradient(ellipse at 40% 44%,#527edb99,transparent 28%),radial-gradient(ellipse at 57% 35%,#7396e766,transparent 24%),radial-gradient(circle,#244cc4,#17368d 58%,#102d80); }
+html:not(.site-intro).pool-v2 .micro-header { z-index:30; }
+html:not(.site-intro).pool-v2 .micro-header { background:#f5f6fb;box-shadow:0 0 14px 12px #f5f6fb; }
+/* Blue spreads from the Helmet with a feathered edge rather than a hard mask. */
+.pool-wash { left:58%;top:49%;background:radial-gradient(ellipse at center,#2148b9 0%,#294ba6d9 28%,#4c70c56b 49%,#7899de1a 61%,transparent 70%);filter:blur(22px); }
+@media(max-width:600px) {.pool-wash{left:55%}}
+/* AP024 v3 — one kidney silhouette shared by coping, water and motion bounds. */
+html.pool-v3 .pool-shell{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 15px #16347721);pointer-events:none}
+html.pool-v3 .pool-rim{border-radius:0;box-shadow:none;overflow:visible;inset:12px;background:none}
+html.pool-v3 .pool-water{inset:0;border-radius:0;clip-path:url(#pool-kidney-clip);background:#1532b9;box-shadow:none;overflow:hidden}
+html.pool-v3 .pool-water canvas{opacity:1;width:100%;height:100%}
+html.pool-v3 .pool-steps{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+html.pool-v3 .pool-bottom-word{top:56%;color:#d0dcff42;filter:blur(.5px);text-shadow:0 3px 7px #c2d2ff22;mix-blend-mode:screen;font-size:clamp(95px,16vw,205px)}
+html.pool-v3 .pool-float{position:relative;width:144px;height:144px;filter:drop-shadow(4px 10px 5px #071e6a50)}
+html.pool-v3 .pool-token{height:174px;width:156px;scale:1}
+html.pool-v3 .pool-token::after{display:none!important}
+html.pool-v3 .pool-asset{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+html.pool-v3 .pool-token:hover .pool-float,html.pool-v3 .pool-token:focus-visible .pool-float{filter:drop-shadow(4px 12px 6px #071e6a60)}
+html.pool-v3 .pool-blink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html.pool-v3 .pool-token-label{margin-top:-5px}
+html.pool-v3 .work[data-pool-detail=true] .pool-rim{inset:8px}
+html.pool-v3 .work[data-pool-detail=true] .pool-water{border-radius:0}
+html.pool-v3 .work[data-pool-detail=true] .pool-float{width:130px;height:130px;flex-basis:130px;transform:scale(.5)}
+html.pool-v3 .work[data-pool-detail=true] .pool-steps{opacity:.4}
+@media(max-width:850px){html.pool-v3 .work[data-pool-detail=true] .pool-float{flex-basis:50px;margin:0}}
+@media(max-width:600px){
+ html.pool-v3 .pool-deck{width:91vw;top:18vh;height:66vh}
+ html.pool-v3 .pool-rim{inset:8px}
+ html.pool-v3 .pool-float{width:102px;height:102px}
+ html.pool-v3 .pool-token{width:114px;height:128px}
+ html.pool-v3 .pool-bottom-word{font-size:90px}
+ html.pool-v3 .pool-token-label{margin-top:-3px;font-size:9px}
+ html.pool-v3 .work[data-pool-detail=true] .pool-shell{display:none}
+ html.pool-v3 .work[data-pool-detail=true] .pool-rim{inset:0}
+ html.pool-v3 .work[data-pool-detail=true] .pool-water{clip-path:none;border-radius:25px}
+ html.pool-v3 .work[data-pool-detail=true] .pool-steps{display:none}
+}
+/* AP025 v4. A reversible camera passage through the original three scenes. */
+html.pool-demo.pool-v4 .journey{height:1360vh!important}
+html.pool-demo.pool-v4 .stage{overflow:hidden!important}
+html:not(.site-intro).pool-demo.pool-v4 #helmet{transform:translate(calc(var(--helmet-camera,0)*-8vw),calc(var(--helmet-camera,0)*23vh)) scale(var(--helmet-zoom,1))!important;transform-origin:50% 27%}
+html.pool-v4 .pool-deck{transform:translateX(-50%) scale(var(--pool-scale,1));transform-origin:50% 55%;will-change:transform;transition:width .6s,left .6s,height .6s,top .6s}
+html.pool-v4 .pool-wash{inset:0;left:0;top:0;width:100%;height:100%;border-radius:0;transform:none;filter:none;background:radial-gradient(ellipse at 30% 30%,#d4e6ffb3,transparent 65%),linear-gradient(125deg,#839fe1,#a7c6f1 50%,#668bd8);background-size:140% 140%;animation:pool-reflection 16s ease-in-out infinite alternate}
+@keyframes pool-reflection{to{background-position:25% 30%}}
+html.pool-v4.reduced .pool-wash{animation:none}
+html.pool-v4 .pool-rim{inset:8px}
+html.pool-v4 .pool-water{background:linear-gradient(135deg,#8faeea,#bed9f7,#99bbee)}
+html.pool-v4 .pool-shell{filter:drop-shadow(0 8px 8px #405d9020)}
+html.pool-v4 .pool-bottom-word{color:#4064b22b;mix-blend-mode:multiply;text-shadow:0 2px 5px #395db519;filter:blur(.8px)}
+html.pool-v4 .pool-float{filter:drop-shadow(4px 11px 6px #446d9442)}
+html.pool-v4 .pool-token:hover .pool-float,html.pool-v4 .pool-token:focus-visible .pool-float{filter:drop-shadow(5px 14px 7px #446d9455)}
+html.pool-v4 .pool-token-label{background:#f2f6fbeb;color:#264d89}
+html.pool-v4 .work>.ending{display:block!important;position:fixed!important;inset:0!important;margin:0!important;height:100dvh!important;min-height:0!important;z-index:6;opacity:1}
+html.pool-v4 .ending::before{opacity:var(--ending-blue,0)}
+html.pool-v4 .ending-scene{background:none!important;opacity:1!important;transform:none!important}
+html.pool-v4 .work .ending #ending-title{clip-path:none!important;top:8vh}
+html.pool-v4 .work .ending #ending-title span{opacity:var(--end-line-0,0);transform:translateY(calc((1 - var(--end-line-0,0))*18px))}
+html.pool-v4 .work .ending #ending-title span:nth-child(2){opacity:var(--end-line-1,0);transform:translateY(calc((1 - var(--end-line-1,0))*18px))}
+html.pool-v4 .work .ending #ending-title span:nth-child(3){opacity:var(--end-line-2,0);transform:translateY(calc((1 - var(--end-line-2,0))*18px))}
+html.pool-v4 .work .ending #ending-title span:nth-child(4){opacity:var(--end-line-3,0);transform:translateY(calc((1 - var(--end-line-3,0))*18px))}
+html.pool-v4 .ending-contact{opacity:var(--ending-links,0)}
+html.pool-v4 .ending-signature{opacity:var(--ending-signature,0)}
+html.pool-v4 .ending-return{opacity:var(--ending-koala,0)}
+html:not(.site-intro).pool-v4 .micro-header{opacity:calc(1 - var(--ending-blue,0));pointer-events:auto}
+html.pool-v4 .pool-story,html.pool-v4 .pool-return{z-index:3}
+html.pool-v4 .work[data-pool-ready=false] .work-now{visibility:hidden;pointer-events:none}
+html.pool-v4 .work[data-pool-detail=true] .pool-deck{transform:translateX(-50%)}
+@media(max-width:600px){html.pool-v4 .work .ending #ending-title{top:16vh}html.pool-v4 .pool-rim{inset:6px}}
+html:not(.site-intro).pool-v4 .micro-header{opacity:var(--pool-header,1)}
+
+html.pool-v4 .pool-waterline{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+html.pool-v4 .pool-pebbles{filter:drop-shadow(0 1.5px 1px #647d982e)}
+/* AP026 v5: current-scroll opacity is the only transition owner. */
+html.pool-demo.pool-v5 .journey{height:940vh!important}
+html:not(.site-intro).pool-demo.pool-v5 #helmet{transform:none!important;visibility:inherit!important;will-change:auto}
+html:not(.site-intro).pool-demo.pool-v5 .stage>.obsession{visibility:var(--pool-helmet-visibility,visible)!important;transition:none}
+html.pool-v5 .pool-deck{transform:translateX(-50%);transition:none;will-change:opacity}
+html.pool-v5 .pool-wash{display:none;animation:none}
+html.pool-v5 .pool-story,html.pool-v5 .pool-token,html.pool-v5 .pool-return{transition:none}
+html.pool-v5 .pool-water{background:#1437ff}
+html.pool-v5 .pool-bottom-word{color:#d4e3ff3b;mix-blend-mode:screen;text-shadow:0 2px 5px #d1e2ff25}
+html.pool-v5 .pool-pebbles{filter:drop-shadow(0 1px 1px #647d9820)}
+html.pool-v5 .pool-waterline{opacity:.65}
+html.pool-v5 .pool-water canvas{opacity:1}
+/* AP027 v6: one geometry/transform owner; preserve all original detail and RIGHT NOW styles. */
+.pool-curve-cover{position:fixed;inset:0;width:100%;height:100%;z-index:80;fill:#1437ff;pointer-events:none;visibility:hidden}
+html:not(.site-intro).pool-demo.pool-v6 #helmet{transform:translateX(var(--pool-helmet-shift,0px))!important}
+html.pool-v6 .pool-deck{top:15vh;width:min(86vw,1600px,180vh);height:73vh;max-height:850px;transition:none;transform:translateX(-50%);will-change:auto;border-radius:58px;background:#d4dfeb;box-shadow:0 10px 25px -17px #16347750}
+html.pool-v6 .pool-shell{z-index:1;filter:none;border-radius:58px;overflow:hidden}
+html.pool-v6 .pool-rim{inset:18px;padding:0;border-radius:40px;box-shadow:inset 0 1px 2px #fff9;background:#1437ff;overflow:hidden}
+html.pool-v6 .pool-water{inset:0;clip-path:none;border-radius:40px;background:#1437ff;box-shadow:inset 0 2px 9px #051f9852}
+html.pool-v6 .pool-water::after{content:"";position:absolute;inset:0;border:1px solid #c2d5ff65;border-radius:inherit;box-shadow:inset 0 3px 12px #00198640;pointer-events:none;z-index:2}
+html.pool-v6 .pool-bottom-word{top:50%;transform:translate(-50%,-50%);filter:none;color:#d4e3ff40;text-shadow:none;font-size:clamp(90px,15vw,230px)}
+html.pool-v6 .work[data-pool-renderer=webgl] .pool-bottom-word{visibility:hidden}
+html.pool-v6 .pool-token{left:0!important;top:0!important;transition:none!important;animation:none;will-change:transform}
+html.pool-v6 .pool-float{animation:none!important;transition:none;transform:rotate(var(--float-angle,0deg))}
+html.pool-v6 .work[data-pool-detail=true] .pool-deck{top:20vh;width:24vw;max-width:330px;height:58vh;border-radius:38px}
+html.pool-v6 .work[data-pool-detail=true] .pool-shell{display:none}
+html.pool-v6 .work[data-pool-detail=true] .pool-rim{inset:10px;border-radius:28px}
+html.pool-v6 .work[data-pool-detail=true] .pool-water{border-radius:28px}
+html.pool-v6 .work[data-pool-detail=true] .pool-token{left:50%!important;top:calc(14% + var(--i)*24%)!important;transform:translate(-50%,-50%)!important;will-change:auto}
+@media(max-width:600px){
+ html.pool-v6 .pool-deck{top:22vh;width:91vw;height:min(98vw,61vh);max-height:none;border-radius:38px}
+ html.pool-v6 .pool-rim{inset:18px;border-radius:20px}
+ html.pool-v6 .pool-shell{border-radius:38px}
+ html.pool-v6 .pool-water{border-radius:20px}
+ html.pool-v6 .pool-float{width:102px;height:102px}
+ html.pool-v6 .pool-token{width:114px;height:128px}
+ html.pool-v6 .work[data-pool-detail=true] .pool-deck{top:23vh;width:90vw;height:80px;max-width:none;box-shadow:none}
+ html.pool-v6 .work[data-pool-detail=true] .pool-rim{inset:0;border-radius:25px}
+ html.pool-v6 .work[data-pool-detail=true] .pool-token{left:calc(13% + var(--i)*24.5%)!important;top:50%!important;transform:translate(-50%,-50%)!important}
+}
+@media(prefers-reduced-motion:reduce){.pool-curve-cover{visibility:hidden!important}}
+html.pool-v6.reduced .pool-curve-cover{visibility:hidden!important}
+@media(max-width:360px){html.pool-v6 .pool-float{width:88px;height:88px}html.pool-v6 .pool-token{width:100px;height:112px}html.pool-v6 .pool-token-label{font-size:8px}}
+/* AP028 v7 transition-only overrides. Stable layout is inherited byte-for-byte. */
+html:not(.site-intro).pool-demo.pool-v7 #helmet{transform:translateY(var(--pool-helmet-y,0px)) scale(var(--pool-helmet-scale,1))!important;transform-origin:50% 50%}
+html.pool-v7 .pool-deck{transform:translateX(-50%) translateY(var(--pool-exit-y,0px)) scale(var(--pool-exit-scale,1));background:rgba(212,223,235,var(--pool-frame-opacity,0));box-shadow:0 10px 25px -17px rgb(22 52 119 / calc(.314 * var(--pool-frame-opacity,0)));transition:none}
+html.pool-v7 .pool-shell{opacity:var(--pool-frame-opacity,0)}
+html.pool-v7 .work[data-pool-detail=true] .pool-deck{transform:translateX(-50%)}
+html.pool-v7 .pool-bottom-word{visibility:var(--pool-bottom-visible,visible)}
+html.pool-v7 .work[data-pool-renderer=webgl] .pool-bottom-word{visibility:hidden}
+html.pool-v7 .pool-rim{will-change:auto}
+html.pool-v7 .pool-wash,html.pool-v7 .pool-curve-cover{display:none!important}
+
+/* AP029: the original texture alpha and soft radial mask share one water box. */
+html.pool-v8 .pool-rim{mask-repeat:no-repeat;mask-size:100% 100%;mask-position:0 0;mask-composite:add;-webkit-mask-repeat:no-repeat;-webkit-mask-size:100% 100%;-webkit-mask-position:0 0;-webkit-mask-composite:source-over}
+
+/* AP030 v9: reusable floats and an in-place reading surface. Geometry stays v8. */
+html.pool-v9 .pool-token { touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; }
+html.pool-v9 .pool-token.is-dragging { cursor:grabbing;z-index:5; }
+html.pool-v9 .pool-token.is-dragging .pool-float { transform:rotate(0deg);filter:drop-shadow(5px 14px 7px #071e6a60); }
+html.pool-v9 .pool-deck[data-adding=true] .pool-water { cursor:copy; }
+html.pool-v9 .pool-add-tray { position:absolute;z-index:4;left:50%;top:calc(100% + 12px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #dce3f8;border-radius:22px;background:#f9faff;color:#1437ff;box-shadow:0 3px 12px #1437ff08;opacity:var(--pool-objects,0); }
+html.pool-v9 .pool-add-choice { position:relative;width:42px;height:42px;border:1px solid transparent;border-radius:14px;background:transparent;padding:3px;cursor:pointer;color:inherit; }
+html.pool-v9 .pool-add-choice .pool-float { width:34px;height:34px;transform:none;filter:none; }
+html.pool-v9 .pool-add-choice .pool-blink { display:none; }
+html.pool-v9 .pool-add-choice[aria-pressed=true] { background:#e4eaff;border-color:#1437ff; }
+html.pool-v9 .pool-add-choice:hover { background:#edf1ff; }
+html.pool-v9 .pool-add-choice:focus-visible,html.pool-v9 .pool-reset:focus-visible { outline:2px solid #1437ff;outline-offset:2px; }
+html.pool-v9 .pool-reset { border:0;border-left:1px solid #dce3f8;padding:7px 0 7px 11px;margin-left:3px;background:transparent;color:#1437ff;font:600 10px/1.2 -apple-system,sans-serif;cursor:pointer;white-space:nowrap; }
+html.pool-v9 .pool-reset:disabled { opacity:.4;cursor:default; }
+html.pool-v9 .pool-add-status { position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);font:10px/1.4 -apple-system,sans-serif;white-space:nowrap;color:#6476a7; }
+html.pool-v9 .pool-story { position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;padding:22px clamp(20px,5vw,68px) 38px;overflow:auto;overscroll-behavior:auto;border-radius:inherit;background:#f9faff;border:1px solid #ccd7f5;box-shadow:0 12px 30px -24px #183ba86b;color:#1437ff;transform:none;transition:none;z-index:8;touch-action:pan-y; }
+html.pool-v9 .pool-story .pool-return { position:sticky;top:-22px;left:auto;width:calc(100% + 2px);display:block;z-index:10;padding:15px 0 14px;margin:0 0 18px;border-bottom:1px solid #dce3f8;background:#f9faff;font:650 11px/1.5 -apple-system,sans-serif;letter-spacing:.025em;color:#1437ff;text-align:left; }
+html.pool-v9 .pool-story .work-active-title { color:#1437ff; }
+html.pool-v9 .pool-story .work-details { padding-bottom:12px;color:#203477; }
+html.pool-v9 .work[data-pool-detail=true] .pool-deck { left:50%;right:auto;top:15vh;bottom:auto;width:min(86vw,1600px,180vh);height:73vh;max-width:none;max-height:850px;border-radius:58px;transform:translateX(-50%);background:transparent;box-shadow:none; }
+html.pool-v9 .work[data-pool-detail=true] .pool-shell,
+html.pool-v9 .work[data-pool-detail=true] .pool-rim,
+html.pool-v9 .work[data-pool-detail=true] .pool-token,
+html.pool-v9 .work[data-pool-detail=true] .pool-add-tray { visibility:hidden;pointer-events:none; }
+html.pool-v9 .work[data-pool-detail=true] .pool-story { visibility:visible;opacity:1;transform:none; }
+html.pool-v9 .work[data-pool-detail=true] .pool-story .pool-return { visibility:visible;opacity:1; }
+html.pool-v9 .pool-story .work-preview { width:100%;height:40vh;min-height:300px;max-height:460px; }
+html.pool-v9 .work[data-active="4"] .pool-story .work-preview { height:440px;min-height:440px; }
+@media(max-width:600px) {
+ html.pool-v9 .work[data-pool-detail=true] .pool-deck { left:50%;top:22vh;width:91vw;height:min(98vw,61vh);max-width:none;max-height:none;border-radius:38px; }
+ html.pool-v9 .pool-story { padding:12px 20px 26px; }
+ html.pool-v9 .pool-story .pool-return { top:-12px;margin-bottom:15px;padding:14px 0;font-size:10px; }
+ html.pool-v9 .pool-story .work-active-title { font-size:25px; }
+ html.pool-v9 .pool-story .work-preview { height:290px;min-height:290px;max-height:none; }
+ html.pool-v9 .work[data-active="4"] .pool-story .work-preview { height:540px;min-height:540px; }
+ html.pool-v9 .pool-add-tray { top:calc(100% + 12px);gap:4px; }
+ html.pool-v9 .pool-add-status { font-size:9px; }
+ html.pool-v9 .pool-token-label { pointer-events:none;font-size:8px;padding:4px 6px; }
+}
+@media(max-height:620px) and (min-width:601px) { html.pool-v9 .pool-add-tray { top:calc(100% + 4px);padding:2px 8px; } html.pool-v9 .pool-add-choice { width:32px;height:32px; } html.pool-v9 .pool-add-choice .pool-float { width:26px;height:26px; } html.pool-v9 .pool-add-status { top:calc(100% + 2px);font-size:9px; } }
+
+html.pool-v9 .pool-water:focus-visible { outline:2px solid #fff;outline-offset:-8px; }
+
+/* r4: one composited transform for each float; shadows remain static inside. */
+html.pool-v9 .pool-token { will-change:auto; }
+html.pool-v9 .work[data-pool-paused=false][data-pool-ready=true] .pool-token { will-change:transform; }
+html.pool-v9 .pool-token .pool-float { transform:none!important; }
+
+/* r6: keep immutable silhouette shadow separate from composited eyelid alpha. */
+html.pool-v9 .pool-token .pool-float { filter:none!important; }
+html.pool-v9 .pool-token .pool-asset { filter:drop-shadow(4px 11px 6px #446d9442); }
+html.pool-v9 .pool-token:hover .pool-asset,html.pool-v9 .pool-token:focus-visible .pool-asset,
+html.pool-v9 .pool-token.is-dragging .pool-asset { filter:drop-shadow(5px 14px 7px #446d9455); }
+html.pool-v9 .pool-blink { opacity:0; }
+
+/* AP031 v10: quiet water, thin submerged silhouettes and source-aligned contact. */
+html.pool-v10 .pool-token .pool-asset,
+html.pool-v10 .pool-token:hover .pool-asset,
+html.pool-v10 .pool-token:focus-visible .pool-asset,
+html.pool-v10 .pool-token.is-dragging .pool-asset { filter:drop-shadow(1px 3px 3px #09266d30); }
+html.pool-v10 .pool-contact { position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;fill:none;stroke-linecap:round;stroke-linejoin:round; }
+html.pool-v10 .pool-contact-depth { stroke:#124fc1;stroke-opacity:.18;stroke-width:2.8; }
+html.pool-v10 .pool-contact-wet { stroke:#94d5ff;stroke-opacity:.44;stroke-width:.85; }
+html.pool-v10 .pool-contact-glint { stroke:#e6f8ff;stroke-opacity:.72;stroke-width:.62; }
+html.pool-v10 .pool-drag-wake { position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:var(--pool-objects,0); }
+html.pool-v10 .pool-water::after { border-color:#c3ddff75;box-shadow:inset 0 5px 10px #051f8159,inset 0 -2px 3px #7eb5ff38,inset 3px 0 7px #102c8e25; }
+html.pool-v10 .pool-rim::after { content:"";position:absolute;inset:0;border:1px solid #99c7ff65;border-radius:inherit;box-shadow:inset 0 2px 0 #d7ebff25;pointer-events:none;z-index:3; }
+html.pool-v10 .work[data-pool-detail=true] .pool-drag-wake { visibility:hidden; }
+
+/* AP032 v11: the ceramic rim stays fixed; the wet inner wall is below it. */
+html.pool-v11 .pool-water canvas { opacity:1; }
+html.pool-v11 .pool-water::after { border:1px solid #bbdcff73;box-shadow:inset 0 3px 4px #061c6740,inset 0 -1px 2px #b3e4ff5c; }
+html.pool-v11 .pool-contact-depth { stroke:#1642a0;stroke-opacity:.24;stroke-width:3.2; }
+html.pool-v11 .pool-contact-wet { stroke:#78cfff;stroke-opacity:.51;stroke-width:1.15; }
+html.pool-v11 .pool-contact-glint { stroke:#ddf6ff;stroke-opacity:.64;stroke-width:.7; }
+
+/* r2: water absorbs the immutable source only at its immersed lower contour. */
+html.pool-v11 .pool-submerged { position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent var(--wet-start),#2c87e321 91%,#277fd46b 100%);mask-image:var(--wet-mask);mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:var(--wet-mask);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat; }
+html.pool-v11 .pool-contact-depth { stroke:#164198;stroke-opacity:.24;stroke-width:3.8; }
+html.pool-v11 .pool-contact-wet { stroke:#79d4f5;stroke-opacity:.38;stroke-width:1.4; }
+html.pool-v11 .pool-contact-glint { stroke-opacity:.5; }
+
+/* AP-068 R5: one bounded compositor surface owns the existing reveal mask.
+   The rim already clips exactly the water bounds; retain its rounding and
+   all edge styling while removing the child's duplicate overflow clip. */
+html.pool-v9 .pool-rim { contain:paint;transform:translateZ(0); }
+html.pool-v9 .pool-water { overflow:visible; }

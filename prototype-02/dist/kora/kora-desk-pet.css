@@ -1,0 +1,329 @@
+/* Isolated KORA world: the scene itself fills the existing WORK preview. */
+.world-koala.kora-pet{padding:0;display:block;background:#eaf0ff;color:var(--blue,#1437ff);isolation:isolate;}
+.kora-pet .kp-stage{position:absolute;inset:0;overflow:hidden;}
+.kora-pet .kp-scene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);isolation:isolate;}
+.kp-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.kp-meta{position:absolute;z-index:4;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;font:9px/1.4 monospace;pointer-events:none;}
+.kp-status{position:absolute;z-index:4;bottom:10px;left:12px;font:8px/1.4 monospace;color:#53627e;pointer-events:none;}
+.kp-caption{position:absolute;z-index:4;bottom:10px;right:12px;max-width:55%;text-align:right;margin:0;font:9px/1.4 monospace;color:#1437ff;pointer-events:none;}
+.kp-fallback{position:absolute;inset:0;display:grid;place-items:center;font:11px monospace;}
+.kora-pet:not([data-asset="ready"]) .kp-canvas{visibility:hidden;}.kora-pet[data-asset="ready"] .kp-fallback{visibility:hidden;}
+.kora-pet .kp-object{position:absolute;z-index:2;border:0;padding:0;background:none;color:inherit;transform:translate(-50%,-50%);user-select:none;-webkit-user-select:none;touch-action:none;pointer-events:none;}
+.work:not([inert]) .kora-pet[aria-hidden="false"] .kp-object:not(:disabled){pointer-events:auto;}
+.kora-pet .kp-object:focus-visible{outline:2px dashed #1437ff;outline-offset:3px;border-radius:50%;}
+.kp-object .kp-focus-label{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#f7f9ff;padding:4px 7px;white-space:nowrap;font:9px monospace;opacity:0;pointer-events:none;}
+.kp-object:focus-visible .kp-focus-label{opacity:1;}
+.kora-pet .kp-head{width:23.7%;height:25.8%;border-radius:50%;cursor:grab;}
+.kora-pet .kp-leaf{width:10.5%;height:12.5%;min-width:44px;min-height:44px;cursor:grab;filter:drop-shadow(1px 3px 2px #4f615740);}
+.kp-leaf svg,.kp-food svg{width:100%;height:100%;overflow:visible;pointer-events:none;}
+.kora-pet[data-dragging="true"] .kp-leaf{z-index:6;cursor:grabbing;pointer-events:auto!important;filter:drop-shadow(3px 8px 5px #4f615755);}
+.kora-pet[data-returning="true"] .kp-leaf{transition:left .36s ease,top .36s ease;}
+.kp-target{position:absolute;z-index:1;width:13.5%;height:18%;border:1px solid #789a7780;border-radius:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;}
+.kora-pet[data-near="true"] .kp-target{opacity:1;transform:translate(-50%,-50%) scale(1);}
+.kp-food{position:absolute;width:10.5%;height:12.5%;z-index:3;pointer-events:none;transform-origin:center;will-change:transform,opacity;}
+.kora-pet .kp-can{width:7%;height:9%;min-width:40px;min-height:40px;cursor:pointer;}
+.kp-can svg{width:100%;height:100%;filter:drop-shadow(2px 4px 2px #43506540);pointer-events:none;}
+.kp-can:not(:disabled):hover svg{transform:rotate(-5deg);}
+.kp-can[data-cleaning="true"] svg{animation:kp-remove .7s ease-in forwards;}
+@keyframes kp-remove{0%{transform:rotate(-5deg)}25%{transform:rotate(-10deg) scale(1.05)}100%{transform:translate(8px,-14px) rotate(20deg) scale(.3);opacity:0}}
+.kora-pet [hidden]{display:none!important;}
+.kora-pet[data-paused="true"] *{animation-play-state:paused!important;}
+.kora-pet[data-reduced="true"] *{animation:none!important;transition:none!important;}
+.kora-pet[data-reduced="true"] .kp-can[data-cleaning="true"]{visibility:hidden;}
+.kora-pet[data-reduced="true"] .kp-food{transform:translate(-30%,-20%) rotate(-28deg) scale(.55);}
+.work-preview-crop:has(> .kora-pet){overflow:clip;}
+.kp-review{position:fixed;z-index:1000;top:8px;left:50%;transform:translateX(-50%);color:#1437ff;background:#f7f9ff;border:1px solid #d3d9e9;padding:5px 9px;display:flex;align-items:center;gap:8px;font:9px/1.4 monospace;pointer-events:auto;}
+.kp-review label{display:flex;align-items:center;gap:5px;white-space:nowrap;}.kp-review select,.kp-review button{font:inherit;color:inherit;background:transparent;border:1px solid #cbd2e5;min-height:27px;padding:3px 6px;cursor:pointer;}.kp-review a{color:inherit;white-space:nowrap;}
+@media(max-width:720px){.kp-meta{font-size:7px;left:7px;right:7px;top:7px}.kp-meta>span:first-child{display:none}.kp-status{font-size:7px;bottom:7px;left:7px}.kp-caption{font-size:7px;right:7px;bottom:7px}.kp-review{top:auto;bottom:8px;width:max-content;max-width:96vw;flex-wrap:wrap;justify-content:center}.kp-review>span{display:none}}
+
+.kora-pet .kp-object[data-pointerfocus]:focus-visible{outline:none;}
+.kp-object[data-pointerfocus]:focus-visible .kp-focus-label{opacity:0;}
+/* Keep the same hover target throughout the reaction: disabling a care action
+   must not create a synthetic leave/re-enter and repeatedly pet a still pointer. */
+.work:not([inert]) .kora-pet[aria-hidden="false"] .kp-head:not([hidden]){pointer-events:auto;}
+
+.kora-pet .kp-stage{background:linear-gradient(130deg,#edf2fc,#e3ebfd);}
+.kp-canvas{-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);}
+
+/* Gaming snack: one draggable chip resting on a loose cushion pile. */
+.kora-pet .kp-chip-icon{display:none;}
+.kora-pet[data-phase="gaming"] .kp-eucalyptus-icon{display:none;}
+.kora-pet[data-phase="gaming"] .kp-chip-icon{display:block;}
+.kp-snack-source{position:absolute;width:16%;height:15%;transform:translate(-50%,-50%);pointer-events:none;z-index:1;}
+.kp-snack-source svg{width:100%;height:100%;overflow:visible;}
+.kora-pet[data-phase="gaming"][data-near="true"] .kp-target{border-color:#bc9b52;}
+
+/* Contact stays close to the cushion; only the held chip has a lifted shadow. */
+.kora-pet[data-phase="gaming"] .kp-leaf{filter:none;}
+.kora-pet[data-phase="gaming"][data-dragging="true"] .kp-leaf{filter:drop-shadow(0 2px 2px #69583c26);}
+.kora-pet[data-phase="gaming"][data-dragging="true"] .kp-chip-contact,.kp-food .kp-chip-contact{display:none;}
+
+/* AP-049: quiet collection rail, useful play controls, and a contained scene. */
+html.pool-demo .work[data-active="2"] .pool-story .work-preview{height:clamp(440px,calc(100dvh - 230px),640px);min-height:440px;max-height:none;}
+.world-koala.kora-pet{background:#f5f7fb;border-radius:18px;overflow:hidden;}
+.kora-pet[data-theme="halloween"]{background:#281b29;color:#ffdfbb;}
+.kora-pet .kp-collection{position:absolute;inset:0 0 auto;min-height:56px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#f6f8fc;border-bottom:1px solid #dbe2ec;box-sizing:border-box;color:#294575;}
+.kora-pet .kp-collection-title{font:600 10px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.1em;white-space:nowrap;}
+.kora-pet .kp-editions{display:flex;gap:4px;padding:3px;background:#e7edf6;border-radius:20px;}
+.kora-pet .kp-editions button,.kora-pet .kp-reset{border:0;background:transparent;color:inherit;font:500 12px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:9px 13px;border-radius:16px;min-height:36px;white-space:nowrap;}
+.kora-pet .kp-editions button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #20386013;}
+.kora-pet .kp-reset{margin-left:auto;padding:9px 5px;text-decoration:underline;text-underline-offset:4px;}
+.kora-pet[data-theme="halloween"] .kp-collection{background:#302331;color:#f4dcc1;border-color:#63424c;}
+.kora-pet[data-theme="halloween"] .kp-editions{background:#211724;}.kora-pet[data-theme="halloween"] .kp-editions button[aria-pressed=true]{background:#67404c;color:#ffe2bd;}
+.kora-pet .kp-stage{inset:62px 0 104px;background:transparent;overflow:hidden;}
+.kora-pet .kp-canvas{-webkit-mask-image:none;mask-image:none;border-radius:8px;}
+.kora-pet .kp-meta{top:67px;left:12px;right:12px;font:9px/1.3 -apple-system,sans-serif;opacity:.7;}
+.kora-pet .kp-meta>span:first-child{display:none;}.kora-pet .kp-meta{justify-content:flex-end;}
+.kora-pet .kp-status{display:none;}.kora-pet .kp-caption{bottom:100px;right:12px;left:12px;max-width:none;text-align:center;font:500 11px/1.5 -apple-system,sans-serif;pointer-events:none;color:inherit;}
+.kora-pet .kp-toolbar{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:12px 14px 10px;background:#f6f8fc;color:#294575;border-top:1px solid #dbe2ec;box-sizing:border-box;}
+.kora-pet[data-theme="halloween"] .kp-toolbar{background:#302331;color:#f4dcc1;border-color:#63424c;}
+.kora-pet .kp-play-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;}
+.kora-pet .kp-play-actions button{font:500 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;min-height:36px;padding:9px 14px;background:#fff;border:1px solid #cad5e5;border-radius:18px;color:inherit;cursor:pointer;}
+.kora-pet[data-theme="halloween"] .kp-play-actions button{background:#47303c;border-color:#75525b;}
+.kora-pet .kp-play-actions button:disabled{opacity:.42;cursor:default;}
+.kora-pet .kp-hint{margin:9px 0 0;min-height:16px;text-align:center;font:11px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;opacity:.78;}
+.kora-pet button:focus-visible{outline:2px solid #fbac53;outline-offset:2px;}
+.kora-pet .kp-object{pointer-events:auto;}.kora-pet .kp-object:disabled{pointer-events:none;}
+.kora-pet .kp-lamp{z-index:3;min-width:36px;min-height:36px;cursor:pointer;border-radius:50%;}
+.kora-pet .kp-lamp-glow{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(ellipse,#ffe2a080 0%,#ff9a263c 34%,#ff7b0020 52%,#ff8b0000 70%);opacity:0;mix-blend-mode:screen;pointer-events:none;}
+.kora-pet[data-lamp=true] .kp-lamp-glow{opacity:1;}
+.kora-pet .kp-lamp::after{content:'';position:absolute;inset:39% 21% 28%;border-radius:40%;background:radial-gradient(ellipse,#ffe59a88,#ffb42800 75%);opacity:0;pointer-events:none;}
+.kora-pet[data-lamp=true] .kp-lamp::after{opacity:1;}
+.kora-pet .kp-lamp-label{position:absolute;top:105%;left:50%;transform:translateX(-50%);font:9px/1.3 -apple-system,sans-serif;white-space:nowrap;padding:3px 5px;border-radius:5px;background:#241823c9;color:#ffe8c3;opacity:0;}
+.kora-pet .kp-lamp:hover .kp-lamp-label,.kora-pet .kp-lamp:focus-visible .kp-lamp-label{opacity:1;}
+.kora-pet .kp-lamp-bubble{position:absolute;z-index:4;transform:translate(-50%,-50%);background:#ffecd0;color:#533044;border:1px solid #e8ae68;border-radius:12px 12px 2px 12px;padding:8px 12px;font:600 clamp(9px,1.5vw,14px)/1.2 -apple-system,sans-serif;white-space:nowrap;pointer-events:none;}
+.kora-pet .kp-leaf,.kora-pet .kp-rest-food{width:9%;height:11%;min-width:36px;min-height:36px;cursor:grab;}
+.kora-pet .kp-rest-food{filter:drop-shadow(0 2px 1px #21152a55);z-index:3;}
+.kora-pet .kp-rest-food svg{width:100%;height:100%;pointer-events:none;}
+.kora-pet .kp-rest-food[data-place=floor]{cursor:pointer;transform:translate(-50%,-50%) rotate(-15deg) scale(.8,.52);}
+.kora-pet .kp-rest-food[data-place=head]{transform:translate(-50%,-50%) rotate(-24deg) scale(.7);}
+.kora-pet .kp-rest-food.is-held,.kora-pet .kp-leaf.is-held{z-index:7;transform:translate(-50%,-50%) scale(.85);cursor:grabbing;}
+.kora-pet .kp-rest-food[data-kind=chip] .kp-chip-icon,.kora-pet .kp-rest-food[data-kind=leaf] .kp-eucalyptus-icon,.kora-pet .kp-food[data-kind=chip] .kp-chip-icon,.kora-pet .kp-food[data-kind=leaf] .kp-eucalyptus-icon{display:block;}
+.kora-pet .kp-food[data-kind=leaf] .kp-chip-icon,.kora-pet .kp-food[data-kind=chip] .kp-eucalyptus-icon{display:none;}
+.kora-pet .kp-selection{position:absolute;width:8%;height:10%;border:1px dashed #ffc66f;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;}
+.kora-pet[data-near=mouth] .kp-target{opacity:1;transform:translate(-50%,-50%);border-color:#f9d080;}
+.kora-pet .kp-food{width:9%;height:11%;z-index:4;}
+@media(max-width:600px){
+ html.pool-demo .work[data-active="2"] .pool-story .work-preview{height:clamp(340px,calc(100dvh - 420px),400px);min-height:340px;}
+ .kora-pet .kp-collection{padding:8px;gap:5px;flex-wrap:wrap;min-height:68px;}
+ .kora-pet .kp-collection-title{font-size:8px;letter-spacing:.02em;}
+ .kora-pet .kp-editions button{font-size:10px;padding:8px 9px;min-height:32px;}
+ .kora-pet .kp-reset{font-size:10px;padding:8px 3px;}
+ .kora-pet .kp-stage{inset:78px 0 126px;}.kora-pet .kp-meta{top:76px;font-size:8px;}
+ .kora-pet .kp-toolbar{padding:10px 7px;min-height:112px;}.kora-pet .kp-play-actions{gap:5px;}
+ .kora-pet .kp-play-actions button{font-size:10px;padding:9px 10px;min-height:36px;}
+ .kora-pet .kp-hint{font-size:10px;max-width:28em;margin:8px auto 0;}
+ .kora-pet .kp-caption{bottom:118px;font-size:10px;}
+}
+
+.kora-pet .kp-leaf,.kora-pet .kp-rest-food{min-width:44px;min-height:44px;}
+.kora-pet .kp-rest-food[data-place=floor]{transform:translate(-50%,-50%) rotate(-15deg);}.kora-pet .kp-rest-food[data-place=floor] svg{transform:scale(.8,.52);}
+.kora-pet .kp-rest-food[data-place=head]{transform:translate(-50%,-50%) rotate(-24deg);}.kora-pet .kp-rest-food[data-place=head] svg{transform:scale(.7);}
+.kora-pet .kp-retry{position:absolute;left:50%;top:57%;transform:translateX(-50%);z-index:6;border:1px solid currentColor;border-radius:20px;padding:10px 16px;color:inherit;background:transparent;cursor:pointer;}
+
+/* Kora is zero-based project 1, one-based active 2. Keep the enlarged game local. */
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){height:clamp(440px,calc(100dvh - 230px),640px);min-height:440px;max-height:none;}
+@media(max-width:600px){html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){height:clamp(340px,calc(100dvh - 420px),400px);min-height:340px;max-height:none;}}
+
+/* AP-050: hit testing stays in the state model; no visible mouth target. */
+.kora-pet .kp-target{display:none!important;}
+.kora-pet[data-nap=true] .kp-head{width:34%;height:35%;cursor:pointer;}
+
+/* Pointer food selection has no halo; keyboard focus remains visible. */
+.kora-pet button[data-pointerfocus]:focus-visible{outline:none;box-shadow:none}
+.kora-pet .kp-selection{border-radius:3px;border-color:#b2c7e3}
+
+/* AP-057: one reserved dialogue slot above controls, never over the artwork. */
+@font-face{font-family:KoraYozai;src:url('./fonts/kora-yozai-v8.ttf') format('truetype');font-weight:500;font-display:swap;}
+@font-face{font-family:KoraCaveat;src:url('./fonts/kora-caveat-v8.ttf') format('truetype');font-weight:400 700;font-display:swap;}
+.kora-pet .kp-toolbar{height:164px;padding:8px 14px 10px;display:flex;flex-direction:column;align-items:stretch;gap:7px;}
+.kora-pet .kp-stage{bottom:170px;}
+.kora-pet .kp-speech-slot{height:64px;min-height:64px;display:flex;align-items:center;justify-content:center;padding:0 8px;}
+.kora-pet .kp-caption.kp-speech{position:relative;inset:auto;width:max-content;max-width:min(100%,650px);min-height:42px;margin:0;padding:9px 17px;display:flex;align-items:center;gap:12px;border:1px solid #eadbc5;border-radius:16px 16px 16px 6px;background:#fff7e9;color:#473b40;box-shadow:0 3px 0 #b48d6a16;text-align:left;font:500 18px/1.4 KoraYozai,sans-serif;transform-origin:50% 100%;}
+.kora-pet .kp-speech[data-empty=true]{visibility:hidden;}
+.kora-pet .kp-speaker{flex:none;font:600 11px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;color:#91745f;}
+html[lang=en] .kora-pet .kp-speech-text{font:600 23px/1.2 KoraCaveat,cursive;}
+.kora-pet .kp-play-actions{flex:none;}
+.kora-pet .kp-hint{height:30px;min-height:30px;margin:0;display:flex;align-items:center;justify-content:center;}
+@media(max-width:600px){.kora-pet .kp-toolbar{height:204px;padding:8px 7px;gap:6px;}.kora-pet .kp-stage{bottom:210px;}.kora-pet .kp-speech-slot{height:82px;min-height:82px;padding:0 3px;}.kora-pet .kp-caption.kp-speech{font-size:16px;padding:8px 12px;gap:8px;min-height:50px;}html[lang=en] .kora-pet .kp-speech-text{font-size:21px;}.kora-pet .kp-play-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}.kora-pet .kp-play-actions button{padding:7px 4px;min-height:44px;font-size:10px;}.kora-pet .kp-hint{height:36px;min-height:36px;max-width:100%;font-size:10px;}}
+/* Add room for dialogue instead of shrinking the already-reviewed scene. */
+body[data-kora-review] .review-stage{height:min(calc(78vh + 66px),866px);min-height:626px;}
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){height:clamp(506px,calc(100dvh - 164px),706px);min-height:506px;}
+@media(max-width:600px){body[data-kora-review] .review-stage{height:calc(74vh + 84px);min-height:624px;}html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){height:clamp(424px,calc(100dvh - 336px),484px);min-height:424px;}}
+
+/* AP-068: dialogue belongs to the scene; controls reserve only their real height. */
+.kora-pet .kp-toolbar{height:88px;min-height:0;padding:9px 12px;gap:5px;}
+.kora-pet .kp-hint{height:auto;min-height:20px;}
+.kora-pet .kp-stage{inset:62px 0 90px;}
+.kora-pet .kp-speech-slot{position:absolute;z-index:8;left:1.5%;top:10%;width:24%;height:auto;min-height:0;padding:0;display:block;pointer-events:none;}
+.kora-pet .kp-caption.kp-speech{width:auto;max-width:none;min-height:0;padding:8px 10px;gap:4px;display:block;font-size:clamp(10px,1.35vw,16px);border-radius:14px 14px 3px 14px;overflow-wrap:anywhere;}
+.kora-pet .kp-speaker{display:block;margin-bottom:3px;font-size:9px;}
+html[lang=en] .kora-pet .kp-speech-text{font-size:clamp(13px,1.65vw,20px);}
+.kora-pet .kp-collection{pointer-events:auto;}
+.kora-pet .kp-retry{top:auto;bottom:96px;background:#f6f8fc;color:#294575;}
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){height:clamp(380px,calc(100dvh - 260px),620px);min-height:380px;}
+@media(max-width:600px){
+ .kora-pet .kp-collection{min-height:58px;padding:6px;gap:4px;flex-wrap:nowrap;}
+ .kora-pet .kp-collection-title{display:none;}
+ .kora-pet .kp-editions button{min-height:36px;}
+ .kora-pet .kp-toolbar{height:100px;min-height:0;padding:8px 6px;gap:5px;}
+ .kora-pet .kp-stage{inset:60px 0 102px;}
+ .kora-pet .kp-hint{height:auto;min-height:24px;}
+ .kora-pet .kp-meta{top:62px;}
+ .kora-pet .kp-caption.kp-speech{padding:6px;font-size:11px;}
+ .kora-pet .kp-speaker{font-size:8px;}
+ html[lang=en] .kora-pet .kp-speech-text{font-size:14px;}
+ html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){height:clamp(360px,calc(100dvh - 220px),530px);min-height:360px;}
+}
+
+/* AP-068 QA R2: fit Kora's complete control surface inside the pool story. */
+html.pool-demo .work[data-active="2"] #pool-project-detail{
+ padding:12px clamp(16px,3vw,40px) 16px;
+}
+html.pool-demo .work[data-active="2"] #pool-project-detail .pool-return{
+ top:-12px;padding:8px 0;margin-bottom:8px;
+}
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-titles{
+ margin:0 0 6px;
+}
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-active-title{
+ font-size:22px;line-height:26px;margin:0;
+}
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-active-title span{
+ display:inline-block;margin:0 0 0 10px;font-size:8px;line-height:14px;vertical-align:middle;
+}
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-frame-label{
+ top:-12px;font-size:7px;line-height:10px;
+}
+html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){
+ margin-top:16px;height:clamp(340px,calc(min(73dvh,850px) - 115px),620px);min-height:340px;max-height:none;
+}
+@media(max-width:600px){
+ html.pool-demo .work[data-active="2"] #pool-project-detail{padding:10px 12px 14px;}
+ html.pool-demo .work[data-active="2"] #pool-project-detail .pool-return{top:-10px;padding:7px 0;margin-bottom:6px;}
+ html.pool-demo .work[data-active="2"] #pool-project-detail .work-active-title{font-size:20px;line-height:24px;}
+ html.pool-demo .work[data-active="2"] #pool-project-detail .work-active-title span{font-size:7px;margin-left:7px;}
+ html.pool-demo .work[data-active="2"] #pool-project-detail .work-preview:has(.kora-pet[aria-hidden="false"]){height:340px;min-height:340px;}
+ .kora-pet .kp-caption.kp-speech{font-size:10px;line-height:1.3;padding:5px;}
+ html[lang=en] .kora-pet .kp-speech-text{font-size:12px;line-height:1.15;}
+}
+
+/* Safari: keep the stationary inline food SVGs on their own compositing layer.
+   Reproduced with normal geometry; z-index alone did not restore the paint. */
+.kora-pet .kp-leaf,.kora-pet .kp-snack-source{transform:translate(-50%,-50%) translateZ(0);}
+.kora-pet .kp-leaf.is-held{transform:translate(-50%,-50%) scale(.85) translateZ(0);}
+
+/* Stable outer speech layer survives the inner caption intro cleanup. */
+.kora-pet .kp-speech-slot{transform:translateZ(0);}
+
+.kora-pet[data-theme="christmas"]{background:#17251c;color:#f7e7c9;}
+.kora-pet[data-theme="christmas"] .kp-collection,
+.kora-pet[data-theme="christmas"] .kp-toolbar{
+ background:#202f24;color:#fae9cc;border-color:#4c5943;
+}
+.kora-pet[data-theme="christmas"] .kp-editions{background:#152219;}
+.kora-pet[data-theme="christmas"] .kp-editions button[aria-pressed="true"]{background:#7b2b31;color:#fff1d9;}
+.kora-pet[data-theme="christmas"] .kp-play-actions button{background:#152219;border-color:#627052;color:#fae9cc;}
+.kora-pet[data-theme="christmas"] .kp-play-actions button:not(:disabled):hover{background:#304637;color:#fff4df;}
+.kora-pet[data-theme="christmas"] .kp-status{color:#e3d0ad;}
+.kora-pet[data-theme="christmas"] .kp-caption.kp-speech{background:#fff3dd;border-color:#dcbd87;color:#452e22;}
+.kora-pet[data-theme="christmas"] .kp-leaf svg,
+.kora-pet[data-theme="christmas"] .kp-food svg{display:none;}
+
+.kp-cookie-icon{
+ display:block;position:absolute;inset:0;margin:auto;width:85%;height:85%;
+ object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;
+}
+.kora-pet[data-theme="christmas"] .kp-food{visibility:hidden;}
+.kora-pet[data-theme="christmas"] .kp-leaf{filter:drop-shadow(0 2px 2px #27180c80);}
+.kora-pet[data-theme="christmas"] .kp-rest-food[data-place="head"] .kp-cookie-icon{transform:scale(1);filter:drop-shadow(0 1px 1px #4a1c08);}
+.kora-pet[data-theme="christmas"] .kp-rest-food[data-place="floor"] .kp-cookie-icon{transform:scale(.9,.62);}
+.kora-pet[data-theme="christmas"] .kp-rest-food.is-held .kp-cookie-icon{transform:none;}
+.kora-pet[data-theme="christmas"] .kp-head{width:24%;height:30%;}
+.kora-pet[data-theme="christmas"][data-nap="true"] .kp-head{cursor:pointer;}
+
+.kora-pet[data-theme="christmas"] .kp-lamp{min-width:0;min-height:0;}
+.kora-pet[data-theme="christmas"] .kp-lamp::before{content:'';position:absolute;inset:-8px;}
+.kora-pet[data-theme="christmas"] .kp-lamp-glow{
+ inset:-45%;background:radial-gradient(ellipse,#fff2b788 6%,#ffbf5866 25%,#ff9b2d20 52%,transparent 72%);
+}
+.kora-pet[data-theme="christmas"] .kp-lamp::after{
+ inset:0;
+ clip-path:polygon(50% 10%,62% 36%,96% 43%,72% 57%,79% 84%,50% 71%,21% 84%,28% 57%,4% 43%,38% 36%);
+ background:#4e2b08;opacity:.45;mix-blend-mode:multiply;
+}
+.kora-pet[data-theme="christmas"][data-lamp="true"] .kp-lamp::after{background:#fff1b7;opacity:.24;mix-blend-mode:screen;}
+
+.kora-pet[data-theme="christmas"] .kp-lamp-label{opacity:1;background:#2b211bd9;color:#fff1cc;}
+
+/* A small standing walnut frame on the left foreground floor. */
+.kp-tree-pendant{position:absolute;z-index:5;left:3.2%;bottom:8%;width:14.5%;min-width:44px;aspect-ratio:180/230;display:block;transform:perspective(600px) rotateY(9deg) rotateZ(-2deg);transform-origin:50% 100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.kp-tree-pendant::before{content:'';position:absolute;left:9%;right:-12%;height:8%;bottom:4%;border-radius:50%;background:#23140cb3;filter:blur(3px);transform:skewX(-28deg);pointer-events:none;}
+.kp-tree-pendant svg{position:relative;display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(2px 1px 1px #29190e55);}
+.kp-tree-pendant:focus-visible{outline:2px solid #ffdf91;outline-offset:3px;border-radius:2px;}
+.kp-tree-pendant:hover svg{filter:drop-shadow(2px 1px 1px #29190e55) brightness(1.045);}
+.kp-tree-view{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100dvh;margin:0;padding:0;border:0;background:#f4eee4;color:#244437;overflow:hidden;z-index:2147483647;}
+.kp-tree-view[open]{display:grid;grid-template-rows:auto minmax(0,1fr);}
+.kp-tree-view::backdrop{background:#18261e;}
+.kp-tree-viewbar{position:relative;z-index:2;min-height:56px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8f2e5;border-bottom:1px solid #96846b40;box-shadow:0 1px 9px #3125140b;}
+.kp-tree-viewbar span{font:500 12px/1.4 Georgia,serif;}
+.kp-tree-return{min-height:40px;padding:8px 14px;border:1px solid #52674755;border-radius:24px;background:#fffaf0;color:#254c3b;font:600 12px/1.4 system-ui,sans-serif;cursor:pointer;}
+.kp-tree-return:focus-visible{outline:2px solid #9b6e30;outline-offset:2px;}
+.kp-tree-content{position:relative;min-height:0;}
+.kp-tree-iframe{display:block;width:100%;height:100%;border:0;}
+@media(max-width:400px){.kp-tree-viewbar{gap:8px;padding-left:10px;padding-right:10px}.kp-tree-viewbar span{font-size:10px;max-width:84px;text-align:right}.kp-tree-return{font-size:11px;padding:8px 10px}}
+
+/* Gaming only: standing outside the sofa's left arm, clear of the snack path. */
+.kora-pet[data-theme="christmas"][data-phase="gaming"] .kp-tree-pendant{left:1.6%;bottom:6.2%;width:14%;}
+.kora-pet[data-theme="christmas"][data-phase="gaming"] .kp-tree-pendant::before{left:10%;right:-6%;height:7%;bottom:4%;background:#291a10a6;transform:skewX(-20deg);}
+
+/* The collection rail belongs to both renderers. Only the selected room is mounted visually. */
+.kora-pet .kp-cloud{position:absolute;inset:62px 0 90px;overflow:hidden}
+.kora-pet .kp-cloud[hidden],
+.kora-pet[data-theme="daily"] > :is(.kp-stage,.kp-status,.kp-retry){display:none!important}
+@media(max-width:600px){
+  .kora-pet .kp-cloud{inset:60px 0 102px}
+  .kora-pet .kp-collection{gap:3px;padding-inline:4px}
+  .kora-pet .kp-editions{gap:1px}
+  .kora-pet .kp-editions button{padding-inline:6px}
+}
+.kora-pet .kp-cloud-status{display:none}
+.kora-pet[data-theme=daily] .kp-cloud-status:not([hidden]){
+ position:absolute;inset:58px 0 0;z-index:4;display:grid;place-items:center;
+ background:#edf4fb;color:#365e89;font:500 17px/1.5 KoraYozai,sans-serif;
+}
+.kp-cloud-status button{font:inherit;color:inherit;background:white;border:1px solid #c2d3e6;border-radius:24px;padding:10px 20px;cursor:pointer}
+/* Keep the shared timestamp readable where the room reaches the right edge. */
+@media(max-width:900px){
+ .kora-pet[data-theme=daily] .kp-meta{opacity:1;color:#425775}
+ .kora-pet[data-theme=daily] .kp-clock:not(:empty){padding:2px 5px;border-radius:4px;background:#f6f8fce8}
+}
+
+/* Everyday keeps the same powder-blue frame from morning through bedtime. */
+.kora-pet[data-theme=daily],
+.kora-pet[data-theme=daily] .kp-cloud-status:not([hidden]){
+  background:#A8C2D9;
+  color:#142F50;
+}
+.kora-pet[data-theme=daily] :is(.kp-collection,.kp-toolbar){
+  background:#C3D8E9;
+  border-color:#86A6C2;
+  color:#142F50;
+}
+.kora-pet[data-theme=daily] :is(.kp-meta,.kp-hint){color:#193956;opacity:1}
+.kora-pet[data-theme=daily] .kp-editions{background:#AFC9DF}
+.kora-pet[data-theme=daily] .kp-editions button[aria-pressed=true]{background:#F4FAFF}
+.kora-pet[data-theme=daily] :is(.kp-play-actions,.kp-cloud-status) button{
+  background:#E1EEF8;
+  border-color:#7799B7;
+  color:#142F50;
+}
+.kora-pet[data-theme=daily] .kp-play-actions button:disabled{
+  background:#C3D8E9;
+  border-color:#9CB6CC;
+  color:#455F75;
+  opacity:1;
+}
+@media(hover:hover){
+  .kora-pet[data-theme=daily] .kp-play-actions button:not(:disabled):hover{background:#F4FAFF}
+}

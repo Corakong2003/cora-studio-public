@@ -1,0 +1,16 @@
+/* V3 ending-only contact consolidation. Original Kora styles remain untouched. */
+html .work .ending .ending-contact{left:auto;right:calc(var(--ending-gutter) + 112px);bottom:6vh;width:max-content;display:block;padding:0;margin:0}
+.ending-contact-toggle{display:flex;align-items:center;justify-content:center;gap:18px;min-height:44px;border:1px solid #ffffff70;border-radius:24px;padding:10px 19px;background:#1437ff;color:#fff;font:500 clamp(14px,1.3vw,18px)/1.3 Arial,"PingFang SC",sans-serif;cursor:pointer;white-space:nowrap}
+.ending-contact-toggle:hover,.ending-contact-toggle[aria-expanded="true"]{background:#fff;color:#1437ff;border-color:#fff}
+.ending-contact:not([inert]) .ending-contact-toggle{pointer-events:auto}
+.ending-contact-toggle:focus-visible{outline:2px solid white;outline-offset:5px}
+.ending-contact-links{position:absolute;right:0;bottom:calc(100% + 13px);width:225px;padding:9px 16px;background:#f7f8ff;border:1px solid #d3daf5;border-radius:14px;box-shadow:0 12px 30px #061b7240;z-index:8;color:#1437ff}
+.ending-contact:not([inert]) .ending-contact-links{pointer-events:auto}
+.ending-contact-links[hidden]{display:none!important}
+.ending .ending-contact-links a{display:flex;align-items:center;min-height:44px;width:100%;padding:10px 0;color:#1437ff;font:500 14px/1.3 Arial,"PingFang SC",sans-serif;letter-spacing:0;text-decoration:none;background:none}
+.ending .ending-contact-links a+a{border-top:1px solid #dce1f5}
+.ending .ending-contact-links a+a::before{content:none}
+.ending .ending-contact-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.ending .ending-contact-links a:focus-visible{outline:2px solid #1437ff;outline-offset:2px}
+@media(max-width:720px){html .work .ending .ending-contact{right:calc(var(--ending-gutter) + 104px);bottom:6vh}.ending-contact-toggle{gap:13px;padding:10px 16px;font-size:14px}.ending-contact-links{width:min(225px,calc(100vw - 155px));min-width:155px;padding:7px 13px}}
+@media(max-width:350px){.ending-contact-toggle{padding:10px 12px;gap:8px;font-size:13px}.ending-contact-links{right:-20px}}

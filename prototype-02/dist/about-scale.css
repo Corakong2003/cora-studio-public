@@ -1,0 +1,25 @@
+/* ABOUT type scale only. The existing grid and Koala anchor stay in place. */
+@media (min-width:721px) {
+  .about h2 {
+    font-size:clamp(3.3rem,7.15vw,8.25rem);
+    white-space:nowrap;
+  }
+  .about-grid { margin-top:0; }
+  .about-copy { max-width:50ch; }
+  .about-copy p {
+    font-size:clamp(15.275px,1.316vw,19.975px);
+    line-height:1.6;
+  }
+  .about-grid .about-note {
+    font-size:clamp(11.6px,1vw,15.2px);
+    max-width:19ch;
+    margin-top:2.3em;
+    line-height:1.6;
+    letter-spacing:.045em;
+  }
+}
+@media (min-width:721px) and (max-height:650px) {
+  .about-grid { margin-top:-8px; }
+  .about-copy p { font-size:clamp(14.1px,1.23375vw,17.625px); line-height:1.5; }
+  .about-grid .about-note { font-size:clamp(10.716px,.93765vw,13.395px); }
+}

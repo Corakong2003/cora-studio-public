@@ -1,0 +1,10 @@
+TagAlong original public badge preview
+Source: https://tagalong-badge-studio.zixuanguo786.chatgpt.site/badge
+Original public bundle: badge-qttMewm6.js
+Original renderer SHA256: 0463e7797bec5038a660ff424477bad23fefffb5ee1201354d420b8b775d1893
+
+This isolated local preview reuses the original badge geometry, materials, drag physics and screen renderer. Changes: media URLs resolve locally; studio configuration is fixed to the original public demo; one render-complete flag is added. For WebKit compositing compatibility, the original live screen DOM is projected from its original four world-space corners through the original camera into a single top-level CSS homography, replacing nested CSS3D composition. Geometry, materials, drag physics, screen content and physical button handlers are unchanged. No API, microphone, Cloudflare challenge or workbench content is loaded. Required footer hooks remain hidden and inert.
+
+The poster is a screenshot of this same original renderer at 800x450, converted to JPEG; it is not an illustration.
+Font licenses: FONT-LICENSES.txt
+Three.js r187 license: THREE-LICENSE.txt

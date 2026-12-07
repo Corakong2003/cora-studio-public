@@ -1,0 +1,337 @@
+/* Composition polish only. Current copy, fonts, scene ownership and motion stay intact. */
+@media (min-width:721px) {
+  .about { grid-template-rows:auto auto 1fr; row-gap:clamp(18px,3vh,32px); }
+  .about-kicker { grid-column:5 / 13; margin-top:12vh; }
+  .about h2 { align-self:start; }
+  .about-grid { grid-column:6 / 13; grid-template-columns:minmax(0,1fr) minmax(110px,.42fr); align-self:start; gap:clamp(24px,3vw,48px); margin-top:1vh; }
+  .about-copy { max-width:46ch; }
+  .about-copy p { font-size:clamp(13px,1.12vw,17px); line-height:1.55; letter-spacing:-.01em; }
+  .about-copy p + p { margin-top:1.05em; }
+  .about-grid .about-note { max-width:19ch; margin-top:2.8em; font-size:clamp(10px,.82vw,12px); line-height:1.65; letter-spacing:.065em; font-weight:400; }
+}
+.helmet-annotation { font-size:16px; line-height:1.4; letter-spacing:.015em; }
+.helmet-annotation .helmet-annotation-index { font-size:8px; letter-spacing:.23em; margin-bottom:9px; }
+
+/* Explicit breaks live in the markup. Each unbroken brand fits its existing column. */
+.work-active-title { white-space:nowrap; line-height:.94; }
+.work-active-title[data-project="0"] { font-size:min(5.05vw,8.4vh); letter-spacing:-.068em; }
+.work-active-title[data-project="2"] { font-size:min(5.7vw,9vh); }
+.work-active-title[data-project="3"] { font-size:min(5.4vw,8.8vh); }
+.work-active-title span { white-space:normal; margin-top:2.2vh; font-size:clamp(9px,.78vw,12px); letter-spacing:.06em; }
+.work-details { top:79vh; }
+.work-details p { font-size:9px; line-height:1.4; letter-spacing:.075em; }
+.work-details p > span { margin-top:7px; max-width:62ch; font-size:clamp(11px,.95vw,14px); line-height:1.45; letter-spacing:-.005em; }
+.work-details p[data-project="0"] > span { max-width:60ch; }
+.work-details p[data-project="1"] > span { max-width:51ch; font-size:clamp(12px,1.08vw,16px); line-height:1.5; }
+.work-details p[data-project="2"] > span:first-of-type { max-width:60ch; color:#555d70; font-size:clamp(12px,1.03vw,15px); }
+.work-details p > .content-secondary { max-width:72ch; margin-top:8px; font-size:clamp(10px,.82vw,12px); line-height:1.45; color:#7a8090; }
+/* Broaden the existing text column; the decorative symbol and preview stay put. */
+.skills-list { top:16%; right:4%; width:49%; }
+.skills-list > a,.skills-list > .skill-unavailable { padding:1.45vh 0; }
+.skills-list small { font-size:clamp(7px,.59vw,9px); line-height:1.35; letter-spacing:.07em; }
+.skills-list strong { margin:5px 0 6px; font-size:clamp(12px,1.08vw,16px); line-height:1.16; letter-spacing:-.025em; }
+.skills-list > a > span,.skills-list > .skill-unavailable > span { max-width:47ch; font-size:clamp(9px,.76vw,11px); line-height:1.45; color:#556493; }
+
+/* Unequal widths and offsets within the existing old-web window. */
+.now-content { padding:26px 32px 25px; }
+.now-building { max-width:90%; margin-top:24px !important; }
+.now-building dd { max-width:24ch; font-size:clamp(18px,1.8vw,25.5px); line-height:1.12; letter-spacing:-.045em; }
+.now-pair { justify-content:flex-start; gap:7%; margin-top:24px; }
+.now-writing { width:54%; padding-left:12px; }
+.now-writing dd { max-width:19ch; font-size:clamp(16px,1.4vw,20px); line-height:1.2; }
+.now-learning { width:37%; padding-top:21px; }
+.now-learning dd { font-size:clamp(13px,1.07vw,16px); line-height:1.3; }
+.now-pair-last { margin-top:25px; gap:10%; }
+.now-listening { width:51%; padding-top:0; }
+.now-listening dd { margin-top:8px; font-size:11px; line-height:1.5; }
+.now-listening dd > br { display:none; }
+.now-track { display:block; margin-top:7px; }
+.now-track:first-child { margin-top:0; }
+.now-song { font-weight:600; }
+.now-artist { font-size:.86em; color:#647096; }
+.now-obsessed { width:35%; padding-top:24px; }
+.now-obsessed dd { max-width:14ch; font-size:clamp(15px,1.25vw,18px); line-height:1.25; font-weight:550; }
+.now-updated { margin-top:26px; padding-top:12px; }
+.now-updated dt { font-size:9px; }
+.now-updated dd { font-size:10px; }
+.now-note { font-size:9px; line-height:1.5; margin-top:10px; }
+
+/* Left → right → broad → right. The existing reveal clips are untouched. */
+html .work .ending #ending-title { right:.45vw; }
+html .work .ending #ending-title span:nth-child(2) { font-size:1.06em; line-height:.79; padding-right:.035em; }
+html .work .ending #ending-title span:nth-child(3) { font-size:min(21.5vw,29vh); line-height:.87; }
+html .work .ending #ending-title span:nth-child(4) { font-size:1.045em; line-height:.9; letter-spacing:-.075em; }
+.ending-contact { justify-content:flex-start; gap:clamp(30px,5.5vw,90px); }
+.ending-contact a:last-child { margin-left:auto; }
+.ending-contact a + a::before { opacity:.35; font-size:.65em; transform:translateX(-3.1vw); }
+
+@media (max-width:720px) {
+  .work-active-title[data-project="0"] { font-size:5.15vw; }
+  .work-active-title[data-project="2"] { font-size:5.8vw; }
+  .work-active-title[data-project="3"] { font-size:5.5vw; }
+  .work-details { top:71vh; }
+  .work-details p > span { font-size:10px; line-height:1.4; margin-top:5px; }
+  .work-details p > .content-secondary { font-size:9px; }
+  .skills-list { width:53%; right:3%; max-height:72%; }
+  .skills-list strong { font-size:10px; }
+  .skills-list small { font-size:6px; }
+  .skills-list > a > span,.skills-list > .skill-unavailable > span { font-size:8px; }
+  .helmet-annotation { font-size:13px; }
+  .now-content { padding:18px; }
+  .now-building { max-width:100%; }
+  .now-pair { gap:5%; }
+  .now-writing { padding-left:5px; width:51%; }
+  .now-learning { width:44%; }
+  .now-learning dd { font-size:12px; }
+  .now-listening { width:58%; }
+  .now-obsessed { width:37%; }
+  .now-listening dd { font-size:10px; }
+  .now-note { font-size:8px; }
+  html .work .ending #ending-title span:nth-child(3) { font-size:min(20.5vw,23vh); }
+  .ending-contact { gap:1rem; }
+}
+@media (min-width:721px) and (max-height:650px) {
+  .about-copy p { font-size:clamp(12px,1.05vw,15px); line-height:1.45; }
+  .about-grid { margin-top:0; }
+  .skills-list { top:13%; }
+  .skills-list > a,.skills-list > .skill-unavailable { padding:1vh 0; }
+  .skills-list strong { margin:3px 0; }
+  .work-details p > span { margin-top:5px; line-height:1.35; }
+  .work-details p > .content-secondary { margin-top:5px; }
+}
+
+/* WORK external typography only. Locked preview descendants are not targeted. */
+@media (min-width:721px) {
+  .work-active-title[data-project="0"] {
+    font-size:min(5.353vw,8.904vh);
+    line-height:calc(.94 / 1.06);
+  }
+  .work-active-title span {
+    font-size:clamp(10.62px,.9204vw,14.16px);
+    line-height:calc(1.3 / 1.18);
+  }
+  .work-name { font-size:clamp(12.54px,1.311vw,20.52px); }
+  .work-number { font-size:9.9px; }
+  html:not(.reduced) .work .work-heading h2, .work .work-heading h2 {
+    font-size:clamp(14.3px,1.21vw,19.8px);
+    line-height:calc(1.2 / 1.1);
+  }
+  .work-frame-label { font-size:9.81px; }
+}
+/* Caption containment: compensate ch measures for the font-size increase.
+   Existing anchors, margins and preview geometry remain unchanged. */
+@media (min-width:721px) {
+  .work-details p { font-size:10.44px; line-height:calc(1.4 / 1.16); }
+  .work-details p > span {
+    font-size:clamp(13.2px,1.14vw,16.8px);
+    max-width:calc(62ch / 1.2);
+    line-height:1.48;
+  }
+  .work-details p[data-project="0"] > span { max-width:calc(60ch / 1.2); }
+  .work-details p[data-project="1"] > span {
+    font-size:clamp(14.4px,1.296vw,19.2px);
+    max-width:calc(51ch / 1.2);
+    line-height:1.5;
+  }
+  .work-details p[data-project="2"] > span:first-of-type {
+    font-size:clamp(14.4px,1.236vw,18px);
+    max-width:calc(60ch / 1.2);
+  }
+  .work-details p > .content-secondary,
+  .work-details p[data-project="0"] > .content-secondary {
+    font-size:clamp(11.6px,.9512vw,13.92px);
+    max-width:calc(72ch / 1.16);
+    line-height:1.48;
+  }
+  .work-details p[data-project="0"] > .content-secondary { max-width:calc(60ch / 1.16); }
+}
+@media (min-width:721px) and (max-height:650px) {
+  .work-details p > span { line-height:1.35; }
+}
+
+/* WORK external type refinement; fixed line boxes preserve existing text anchors. */
+@media (min-width:721px) {
+  .work-active-title span {
+    font-size:clamp(12.0006px,1.040052vw,16.0008px);
+    line-height:calc(1.3 / 1.3334);
+  }
+  html:not(.reduced) .work .work-heading h2, .work .work-heading h2 {
+    font-size:clamp(15.587px,1.3189vw,21.582px);
+    line-height:clamp(15.6px,1.32vw,21.6px);
+  }
+  .work-name { font-size:clamp(13.2924px,1.38966vw,21.7512px); line-height:calc(1.2 / 1.06); }
+  .work-number { font-size:10.494px; }
+  .work-details p { font-size:12.3192px; line-height:12.6px; }
+  .work-details p > span {
+    font-size:clamp(15.84px,1.368vw,20.16px);
+    max-width:calc(62ch / 1.44);
+    line-height:calc(1.48 / 1.2);
+  }
+  .work-details p[data-project="0"] > span { max-width:calc(60ch / 1.44); }
+  .work-details p[data-project="1"] > span {
+    font-size:clamp(17.28px,1.5552vw,23.04px);
+    max-width:calc(51ch / 1.44);
+    line-height:calc(1.5 / 1.2);
+  }
+  .work-details p[data-project="2"] > span:first-of-type {
+    font-size:clamp(17.28px,1.4832vw,21.6px);
+    max-width:calc(60ch / 1.44);
+  }
+  .work-details p > .content-secondary,
+  .work-details p[data-project="0"] > .content-secondary {
+    font-size:clamp(13.688px,1.122416vw,16.4256px);
+    max-width:calc(72ch / 1.3688);
+    line-height:calc(1.48 / 1.18);
+  }
+  .work-details p[data-project="0"] > .content-secondary { max-width:calc(60ch / 1.3688); }
+  .now-trigger-label { font-size:10.9px; line-height:calc(1.2 / 1.09); }
+}
+@media (min-width:721px) and (max-height:650px) {
+  .work-details p > span { line-height:calc(1.35 / 1.2); }
+  .work-details p > .content-secondary { line-height:calc(1.48 / 1.18); }
+}
+
+/* Keep the established two-line question fit on short desktop viewports. */
+@media (min-width:721px) and (max-height:650px) {
+  .work-details p > .content-secondary,
+  .work-details p[data-project="0"] > .content-secondary {
+    font-size:clamp(11.6px,.9512vw,13.92px);
+    max-width:calc(72ch / 1.16);
+    line-height:1.48;
+  }
+  .work-details p[data-project="0"] > .content-secondary { max-width:calc(60ch / 1.16); }
+}
+
+/* WORK copy measure + corner launcher only; all preview/rail geometry is locked. */
+@media (min-width:721px) {
+  .work-details p > span { max-width:min(calc(62ch * 1.4 / 1.44),100%); }
+  .work-details p[data-project="0"] > span { max-width:min(calc(60ch * 1.4 / 1.44),100%); }
+  .work-details p[data-project="1"] > span { max-width:min(calc(51ch * 1.4 / 1.44),100%); }
+  .work-details p[data-project="2"] > span:first-of-type { max-width:min(calc(60ch * 1.4 / 1.44),100%); }
+  .work-details p > .content-secondary { max-width:min(calc(72ch * 1.4 / 1.3688),100%); }
+  .work-details p[data-project="0"] > .content-secondary { max-width:min(calc(60ch * 1.4 / 1.3688),100%); }
+  .work-now .now-trigger { right:clamp(16px,1.5vw,24px); bottom:clamp(12px,2vh,20px); }
+}
+@media (min-width:721px) and (max-height:650px) {
+  .work-details p > .content-secondary { max-width:min(calc(72ch * 1.4 / 1.16),100%); }
+  .work-details p[data-project="0"] > .content-secondary { max-width:min(calc(60ch * 1.4 / 1.16),100%); }
+}
+
+/* On narrow desktops only, keep the final text lines clear of the corner control. */
+@media (min-width:721px) and (max-width:1000px) {
+  .work-details p > .content-secondary,
+  .work-details p[data-project="0"] > .content-secondary {
+    max-width:calc(100% - 120px);
+  }
+}
+
+/* WORK editorial copy hierarchy and navigation type only. */
+@media (min-width:721px) {
+  .work-name { font-size:clamp(14.754564px,1.5425226vw,24.143832px); line-height:calc(1.2 / 1.1766); }
+  .work-number { font-size:11.96316px; }
+  .work-details p {
+    font-family:Arial,Helvetica,sans-serif;
+    font-weight:600;
+    letter-spacing:.075em;
+  }
+  .work-details p > span,
+  .work-details p[data-project="1"] > span {
+    font-family:inherit;
+    font-weight:400;
+    color:#555d70;
+    line-height:1.45;
+    letter-spacing:-.005em;
+  }
+  .work-details p > .content-secondary,
+  .work-details p[data-project="0"] > .content-secondary {
+    font-size:clamp(15.0568px,1.2346576vw,18.06816px);
+    max-width:min(calc(72ch * 1.4 / 1.50568),100%);
+    color:#797f8f;
+    font-weight:400;
+    line-height:1.45;
+  }
+  .work-details p[data-project="0"] > .content-secondary { max-width:min(calc(60ch * 1.4 / 1.50568),100%); }
+}
+@media (min-width:721px) and (max-width:1000px) {
+  .work-details p > .content-secondary,
+  .work-details p[data-project="0"] > .content-secondary { max-width:calc(100% - 120px); }
+}
+/* Preserve the existing question scale where narrow, short desktops need it. */
+@media (min-width:721px) and (max-width:850px) and (max-height:750px) {
+  .work-details p > span { line-height:1.4; }
+  .work-details p > .content-secondary,
+  .work-details p[data-project="0"] > .content-secondary {
+    font-size:clamp(13.688px,1.122416vw,16.4256px);
+    line-height:1.35;
+  }
+}
+
+/* Final review: ABOUT type, original tool glyphs, and even contact columns. */
+@media (min-width:721px) {
+  /* The measured heading anchor stays fixed for the existing Koala renderer. */
+  html .about-kicker-ink { top:-77px; }
+  html .about-title-ink { top:20px; }
+  html .about-grid { top:-62px; width:min(84.24ch,60.84vw,calc(100% - 16px)); }
+  html .about-copy { max-width:84.24ch; }
+  html .about-copy p { font-size:clamp(21.64162px,1.8645088vw,28.30058px); line-height:1.7; }
+}
+@media (min-width:721px) and (max-height:650px) {
+  html .about-copy p { font-size:clamp(17.3712px,1.51998vw,21.714px); line-height:1.5; }
+}
+.skills-symbol.skills-tool-cluster {
+  width:34%;
+  height:72%;
+  display:block;
+}
+.skills-tool-cluster svg { display:block; width:100%; height:100%; }
+.ending-contact { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
+.ending-contact a { white-space:nowrap; }
+.ending-contact a:first-child { justify-self:start; }
+.ending-contact a:nth-child(2) { justify-self:center; }
+.ending-contact a:last-child { justify-self:end; margin-left:0; }
+
+/* RIGHT NOW: internal editorial grid; preserve the existing window footprint. */
+.now-content {
+  /* Reserve the former content's fluid height without resizing the popup shell. */
+  min-height:calc(322.5px + clamp(40.32px,4.032vw,57.12px) + clamp(38.4px,3.36vw,48px) + clamp(0px,3.125vw - 42.5px,2.5px));
+  display:grid;
+  grid-template-rows:auto 1fr auto auto;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.now-micro { align-items:baseline; font:400 10px/1.3 Arial,Helvetica,sans-serif; }
+.now-status {
+  display:grid;
+  grid-template-columns:minmax(0,59fr) minmax(0,41fr);
+  grid-template-areas:"building learning" "writing obsessed" "listening listening";
+  grid-template-rows:auto auto 1fr;
+  column-gap:24px;
+  row-gap:21px;
+  margin-top:23px;
+}
+.now-pair { display:contents; }
+.now-status dl { width:auto; max-width:none; padding:0; margin:0 !important; }
+.now-building { grid-area:building; }
+.now-writing { grid-area:writing; }
+.now-learning { grid-area:learning; }
+.now-obsessed { grid-area:obsessed; }
+.now-listening { grid-area:listening; }
+.now-status dt,.now-updated dt { font:500 10px/1.3 Arial,Helvetica,sans-serif; letter-spacing:.07em; }
+.now-status dd { max-width:none; margin:6px 0 0; font-family:Arial,Helvetica,sans-serif; letter-spacing:-.025em; }
+.now-building dd { font-size:clamp(14.94px,1.494vw,21.165px); line-height:1.2; font-weight:700; }
+.now-writing dd,.now-learning dd,.now-obsessed dd { font-size:clamp(14px,1.28vw,18px); line-height:1.25; font-weight:500; white-space:normal; }
+.now-listening dd { font-size:13px; line-height:1.5; color:#253064; letter-spacing:0; }
+.now-track { display:grid; grid-template-columns:minmax(115px,42%) 1fr; align-items:baseline; column-gap:14px; margin-top:4px; }
+.now-song { font-weight:600; }
+.now-artist { font-size:1em; font-weight:400; color:#647096; }
+.now-updated { margin-top:21px; padding-top:12px; }
+.now-updated dd { font:400 10px/1.3 Arial,Helvetica,sans-serif; }
+.now-note { margin-top:9px; font:400 10px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.02em; }
+@media (max-width:720px) {
+  .now-content { min-height:382.8125px; }
+  .now-status { column-gap:14px; row-gap:18px; margin-top:21px; }
+  .now-writing dd,.now-learning dd,.now-obsessed dd { font-size:13px; }
+  .now-track { grid-template-columns:minmax(100px,42%) 1fr; column-gap:10px; }
+  .now-listening dd { font-size:12px; }
+  .now-micro,.now-status dt,.now-updated dt,.now-updated dd,.now-note { font-size:9px; }
+  .now-updated { margin-top:18px; }
+}

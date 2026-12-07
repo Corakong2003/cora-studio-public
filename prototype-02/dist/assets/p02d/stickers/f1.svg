@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 300 220">
+ <g fill="none" stroke="#dae1e9" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M100 181C-12 227 73 101 253 50"/>
+  <path d="M124 24L112 102 26 128 108 134 124 205 137 129 204 101 140 107Z" fill="#b8c4d0"/>
+ </g>
+ <path d="M124 35L119 111 48 127 119 125 125 190 132 121 183 105 134 114Z" fill="#e9edf2"/>
+ <g transform="matrix(1 -.25 -.6 1 206 57)" fill="#c5ced9" stroke="#f0f3f6" stroke-width=".8">
+  <rect x="0" y="0" width="17" height="17"/>
+  <rect x="36" y="0" width="17" height="17"/>
+  <rect x="18" y="18" width="17" height="17"/>
+  <rect x="54" y="18" width="17" height="17"/>
+  <rect x="0" y="36" width="17" height="17"/>
+  <rect x="36" y="36" width="17" height="17"/>
+  <rect x="18" y="54" width="17" height="17"/>
+  <rect x="54" y="54" width="17" height="17"/>
+  <rect x="0" y="72" width="17" height="17"/>
+  <rect x="36" y="72" width="17" height="17"/>
+  <rect x="18" y="90" width="17" height="17"/>
+  <rect x="54" y="90" width="17" height="17"/>
+ </g>
+</svg>

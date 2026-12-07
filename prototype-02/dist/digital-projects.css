@@ -1,0 +1,45 @@
+/* This file is scoped to the Digital Projects world inside the existing pool. */
+.digital-projects{color:#213157;font-family:Arial,"PingFang SC",sans-serif;padding:0!important;}
+.digital-projects [hidden]{display:none!important;}
+.digital-projects figure,.digital-projects p{margin:0;}
+.digital-projects .dp-tabs{display:flex;gap:7px;align-items:stretch;padding:6px;background:#e9edf8;border:1px solid #dbe2f3;border-radius:14px;margin-bottom:26px;}
+.digital-projects .dp-tabs button{flex:1;min-width:0;min-height:44px;border:0;border-radius:9px;padding:11px 12px;background:transparent;color:#617092;font:600 13px/1.3 Arial,"PingFang SC",sans-serif;cursor:pointer;transition:background .16s,color .16s;}
+.digital-projects .dp-tabs button[aria-selected=true]{background:#fff;color:#173ee9;box-shadow:0 2px 7px #263a7310;}
+.digital-projects .dp-tabs button:hover{color:#173ee9;}
+.digital-projects :is(button,a,[role=tabpanel]):focus-visible{outline:2px solid #173ee9;outline-offset:3px;}
+.digital-projects .dp-panel{outline:none;}
+.digital-projects .dp-web-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(22px,4vw,56px);align-items:center;padding:5px 0 22px;}
+.digital-projects .dp-browser{border:1px solid #d5ddee;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 25px -17px #30427450;}
+.digital-projects .dp-browser-top{height:29px;display:flex;align-items:center;gap:4px;padding:0 10px;background:#fff;border-bottom:1px solid #e6eaf2;}
+.digital-projects .dp-browser-top i{width:5px;height:5px;border:1px solid #c7cfdf;border-radius:50%;}
+.digital-projects .dp-browser-top span{flex:1;text-align:center;font:8px/1 monospace;letter-spacing:.02em;color:#8790a4;margin-right:16px;}
+.digital-projects .dp-browser img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 85%;}
+.digital-projects .dp-eyebrow{display:block;margin-bottom:17px;font:10px/1.5 monospace;letter-spacing:.1em;color:#69799b;}
+.digital-projects .dp-copy h4{font:600 clamp(24px,2.5vw,38px)/1.3 Arial,"PingFang SC",sans-serif;letter-spacing:-.045em;color:#173ee9;margin:0 0 17px;text-wrap:balance;}
+.digital-projects .dp-copy>p{font-size:14px;line-height:1.85;color:#63708a;max-width:43ch;}
+.digital-projects .dp-visit{display:inline-flex;align-items:center;min-height:44px;margin-top:23px;border-bottom:1px solid #b8c7f2;color:#173ee9;text-decoration:none;font:600 12px/1.4 Arial,sans-serif;}
+.digital-projects .dp-visit:hover{border-color:#173ee9;}
+
+.digital-projects .dp-live-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#85b9f1;}
+.digital-projects .dp-live-frame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;opacity:0;}
+.digital-projects .dp-live-poster{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;}
+.digital-projects .dp-live-stage[data-ready="true"] .dp-live-frame{opacity:1;}
+.digital-projects .dp-live-stage[data-ready="true"] .dp-live-poster{visibility:hidden;}
+html.pool-v9 .work[data-active="3"] .work-details{display:none!important;margin:0!important;padding:0!important;height:0!important;}
+html.pool-v9 .work[data-active="3"] .pool-story .work-active-title{font-size:clamp(27px,3.4vw,46px);letter-spacing:-.04em;}
+@media(max-width:700px){
+ .digital-projects .dp-web-layout{grid-template-columns:1fr;gap:23px;}
+ .digital-projects .dp-tabs{gap:3px;margin-bottom:14px;padding:4px;}
+ .digital-projects .dp-tabs button{font-size:11px;padding:9px 5px;}
+ .digital-projects .dp-copy h4{font-size:27px;}
+ .digital-projects .dp-eyebrow{margin-bottom:11px;font-size:9px;}
+ .digital-projects .dp-copy>p{font-size:13px;}
+ .digital-projects .dp-visit{margin-top:12px;}
+ html.pool-v9 .work[data-active="3"][data-pool-detail=true] .pool-deck{top:12vh;height:83vh;max-height:none;}
+ html.pool-v9 .work[data-active="3"] .pool-story{padding:10px 16px 24px;}
+ html.pool-v9 .work[data-active="3"] .pool-story .pool-return{top:-10px;padding:10px 0;margin-bottom:9px;}
+ html.pool-v9 .work[data-active="3"] .pool-story .work-active-title{font-size:23px;line-height:1.12;}
+ html.pool-v9 .work[data-active="3"] .pool-story .work-preview{margin-top:15px;}
+
+}
+@media(prefers-reduced-motion:reduce){.digital-projects *{transition:none!important;}}

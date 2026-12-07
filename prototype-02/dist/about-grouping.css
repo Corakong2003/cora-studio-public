@@ -1,0 +1,18 @@
+/* ABOUT only. Move the text ink, retaining the measured heading/kicker boxes
+   consumed by the existing Koala renderer. No motion or renderer changes. */
+@media (min-width:721px) {
+  .about-kicker-ink,.about-title-ink { display:block; position:relative; top:-42px; }
+  .about-grid {
+    grid-column:5 / 13;
+    display:block;
+    width:min(65ch,47vw);
+    position:relative;
+    top:-42px;
+  }
+  .about-copy { max-width:65ch; }
+  .about-grid .about-note {
+    width:19ch;
+    max-width:19ch;
+    margin:14px -16px 0 auto;
+  }
+}

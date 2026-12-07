@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:host{container-type:size;pointer-events:auto;text-align:left;text-transform:none;letter-spacing:normal;line-height:normal;isolation:isolate;}
+button{line-height:1.2;font-family:inherit;font-weight:600;font-size:14px;color:inherit;cursor:pointer;background:none;border:none;border-radius:100px;justify-content:center;gap:6px;min-height:38px;padding:0 15px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .18s,box-shadow .18s}
+button:focus-visible{outline:3px solid #ffb23c;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default}
+canvas,#room .transition{width:100%;height:100%;display:block;border-radius:inherit;position:absolute;inset:0;pointer-events:none}
+#room .transition{z-index:6}
+#lamp{position:absolute;pointer-events:none;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(#fff6ac77,#ffb45030 30%,transparent 68%);mix-blend-mode:screen;animation:glow 3.7s ease-in-out infinite alternate}
+#house[data-phase=day] #lamp{filter:opacity(.35)}
+@keyframes glow{from{opacity:.18}to{opacity:.84}}
+.spot,.object{position:absolute;transform:translate(-50%,-50%);padding:0;min-height:0;touch-action:manipulation}
+.supply,.object{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.object{width:clamp(40px,7%,84px);height:auto;aspect-ratio:1;z-index:2}
+.object[data-place=floor]{cursor:pointer}
+.object img,.ghost{object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(1px 3px 2px #2c221c40)}
+.object img{width:81%;height:81%}
+.object[data-place=floor] img{transform:rotate(17deg) scaleY(.72)}
+.ghost{position:absolute;z-index:10;transform:translate(-50%,-50%) rotate(-10deg);width:clamp(44px,7vw,76px);height:60px}
+#speech{position:absolute;left:70%;top:4%;max-width:28%;z-index:4;pointer-events:none;color:#263f60;background:#fffdf5;border-radius:18px 18px 18px 5px;box-shadow:0 3px 16px #17233a20;padding:.55em .8em;font:600 clamp(14px,2.05cqw,25px)/1.34 KoraCaveat,KoraYozai,"PingFang SC",sans-serif;animation:pop .23s ease-out}
+#speech::after{content:"";position:absolute;bottom:0;left:-9px;border-style:solid;border-width:0 0 13px 14px;border-color:transparent transparent #fffdf5 transparent}
+#house[data-phase=night] #speech{left:54%;max-width:33%}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+#retry{position:absolute;inset:40% 20%;background:var(--paper);z-index:7}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#house[data-phase=evening] img{filter:saturate(1.85) contrast(1.1) drop-shadow(1px 3px 2px #2c221c40)}
+#dream{display:none;position:absolute;pointer-events:none;color:#fff7d6;font:700 clamp(15px,2.6cqw,32px)/1 KoraCaveat,cursive;text-shadow:0 1px 6px #345274}
+#house[data-phase=night] #dream{display:block}
+#dream i{position:absolute;font-style:normal;opacity:0;animation:drift 9s ease-in-out infinite}
+#dream i:nth-child(2){animation-delay:.48s}
+#dream i:nth-child(3){animation-delay:.96s}
+@keyframes drift{
+  0%{opacity:0;transform:translate(0,0) rotate(-12deg) scale(.6)}
+  10%{opacity:.9}
+  32%,100%{opacity:0;transform:translate(2.7em,-2.8em) rotate(10deg) scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){#dream i{animation:none!important}}
+#house.quiet *,#house.paused *{animation:none!important;transition:none!important}
+#house{position:absolute;inset:0;display:grid;place-items:center;--paper:#fffdf7;color:#294575}
+#room{position:relative;width:min(100cqw,150cqh);aspect-ratio:3/2;border-radius:8px;isolation:isolate;container-type:inline-size;user-select:none;-webkit-user-select:none}
+button{display:flex;align-items:center}
+@container(max-width:480px){
+ #speech{left:69%;top:max(28px,3%);max-width:29%;font-size:clamp(11px,4cqw,15px);border-radius:12px 12px 12px 4px}
+}
+@container(max-width:600px){
+ #bowl{min-width:44px;min-height:44px}
+}
+
+#room{overflow:hidden}
+.object img{max-width:7.5cqw;max-height:7.5cqw}
+#speech{overflow-wrap:anywhere}
+/* Leave room for the Beijing clock when it overlaps the scene. */
+@media(max-width:900px){
+ #speech{top:max(28px,4%)}
+}

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>if(new URLSearchParams(location.search).has("perf")){document.documentElement.translate=false;const m=document.createElement("meta");m.name="google";m.content="notranslate";document.head.append(m)}</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1437ff" />
+    <meta name="description" content="CORA Studio is a personal digital playground built with AI, exploring research, creative coding, characters, tools, and whatever I'm curious about next." />
+    <title>CORA Studio — A Personal Digital Playground</title>
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CORA Studio" />
+    <meta property="og:title" content="CORA Studio — A Personal Digital Playground" />
+    <meta property="og:description" content="CORA Studio is a personal digital playground built with AI, exploring research, creative coding, characters, tools, and whatever I'm curious about next." />
+    <meta property="og:image" content="https://corakong-studio.vercel.app/assets/content-v1/cora-helmet-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CORA Studio blue Helmet share card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CORA Studio — A Personal Digital Playground" />
+    <meta name="twitter:description" content="CORA Studio is a personal digital playground built with AI, exploring research, creative coding, characters, tools, and whatever I'm curious about next." />
+    <meta name="twitter:image" content="https://corakong-studio.vercel.app/assets/content-v1/cora-helmet-og.png" />
+    <link rel="canonical" href="https://corakong-studio.vercel.app/" />
+    <meta property="og:url" content="https://corakong-studio.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231437ff'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='white' stroke-width='10'/%3E%3C/svg%3E" />
+    <script>
+      // Start only the current room's small dependencies ahead of the portfolio image queue.
+      // Keep the actual promises and images so a cold browser does not request them twice.
+      (() => {
+        const base=new URL('./kora/cloud/',document.baseURI)
+        const hour=(new Date().getUTCHours()+8)%24
+        const phase=hour>=9&&hour<18?'day':hour>=18&&hour<22?'evening':'night'
+        const food=phase==='day'?'eucalyptus':phase==='evening'?'chip':null
+        const image=file=>{
+          const img=new Image()
+          img.fetchPriority='high'
+          img.decoding='async'
+          img.src=new URL('assets/'+file,base).href
+          return img
+        }
+        const url=name=>new URL(name+'?v=5',base).href
+        const code=Promise.all([
+          import(url('house.js')),import(url('motion.js')),
+          fetch(url('style.css')).then(r=>{if(!r.ok)throw Error('Cloud style');return r.text()})
+        ]).catch(()=>null)
+        window.CoraCloudWarm={phase,code,food:food&&image(food+'.png'),scene:image(phase+'.webp')}
+      })()
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=p033-hero" />
+    <link rel="stylesheet" href="./helmet-annotations.css?v=annotation-type-1" />
+    <link rel="stylesheet" href="./ending.css?v=p055-koala" />
+    <link rel="stylesheet" href="./work.css?v=p035" />
+    <link rel="stylesheet" href="./continuity.css?v=p045" />
+    <link rel="stylesheet" href="./content.css?v=content-v1" />
+    <link rel="stylesheet" href="./typography.css?v=right-now-cleanup-1" />
+    <link rel="stylesheet" href="./about-scale.css?v=about-scale-1" />
+    <link rel="stylesheet" href="./about-grouping.css?v=about-grouping-1" />
+    <link rel="stylesheet" href="./about-type-lift.css?v=about-type-lift-1" />
+    <link rel="stylesheet" href="./about-final-micro.css?v=about-final-micro-1" />
+    <link rel="stylesheet" href="./kora/kora-desk-pet.css?cloud-house-v5" />
+    <link rel="stylesheet" href="./bilingual-typography.css">
+    <link rel="stylesheet" href="./k3-integration.css">
+    <link rel="stylesheet" href="./work-pool.css?v=integrated-v1">
+    <link rel="stylesheet" href="./site-integration.css?v=content-v2">
+    <script>document.documentElement.classList.add("site-integrated","site-intro","pool-demo","pool-v2","pool-v3","pool-v4","pool-v5","pool-v6","pool-v7","pool-v8","pool-v9")</script>
+  <link rel="stylesheet" href="./experience.css?v=10">
+    <link rel="stylesheet" href="./right-now-music.css?v=3">
+    <link rel="stylesheet" href="./twin.css">
+  <link rel="stylesheet" href="./ending-local.css"><link rel="stylesheet" href="./digital-projects.css"></head>
+  <body>
+    <canvas id="surface" aria-hidden="true"></canvas>
+
+    <header class="micro-header">
+      <span>CORA / DIGITAL IDENTITY</span>
+      <span class="phase" aria-live="polite">PORTFOLIO 2026</span>
+      <button class="motion-toggle" type="button" aria-pressed="false">REDUCE MOTION</button>
+    </header>
+
+    <nav class="language-switch" aria-label="语言"><button type="button" data-lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></nav>
+    <main>
+      <section class="journey" aria-label="CORA identity introduction">
+        <div class="stage">
+          <h1 class="hero-word" aria-label="Cora">
+            <span class="hero-c">C</span><span class="hero-o"><span class="o-readable">O</span><span class="o-glyph" aria-hidden="true">O</span></span><span class="hero-r">R</span><span class="hero-a">A</span>
+          </h1>
+
+          <!-- Layout-only reference: deterministic seated pose, including direct About reload. -->
+          <div class="hero-word koala-pose-reference" aria-hidden="true">
+            <span class="hero-c">C</span><span class="hero-o"><span class="o-readable">O</span><span class="o-glyph" aria-hidden="true">O</span></span><span class="hero-r">R</span><span class="hero-a">A</span>
+          </div>
+
+          <div class="scroll-cue" aria-hidden="true">
+            <span>SCROLL TO ENTER</span>
+            <span class="cue-line"></span>
+          </div>
+
+          <div class="portal-frame" aria-hidden="true">
+            <div class="portal">
+              <div class="portal-label">WHO'S CORA?</div>
+            </div>
+          </div>
+
+    <svg id="koala-contact" viewBox="0 0 1280 720" style="opacity:0" aria-hidden="true">
+      <defs>
+        <linearGradient id="soft-contact" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#303646" stop-opacity=".16"/>
+          <stop offset=".55" stop-color="#303646" stop-opacity=".065"/>
+          <stop offset="1" stop-color="#303646" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="soft-spread" filterUnits="userSpaceOnUse" x="-100" y="530" width="600" height="150">
+          <feGaussianBlur stdDeviation="5.5"/>
+        </filter>
+        <filter id="tight-contact" filterUnits="userSpaceOnUse" x="-100" y="530" width="600" height="150">
+          <feGaussianBlur stdDeviation="1.25"/>
+        </filter>
+        <clipPath id="koala-contact-clip"><ellipse id="koala-contact-aperture"/></clipPath>
+      </defs>
+      <g clip-path="url(#koala-contact-clip)"><g id="koala-contact-pose">
+      <g fill="url(#soft-contact)" filter="url(#soft-spread)">
+        <path d="M-80 573 C-40 573 -4 577 24 578 C39 580 55 587 68 590 C49 604 0 601 -55 593 Z"/>
+        <path d="M196 572 C218 568 236 570 254 576 C263 581 263 588 250 590 C228 594 209 589 193 581 Z" opacity=".65"/>
+        <path d="M20 592 C65 601 136 616 183 615 C198 614 211 607 215 603 C227 610 222 622 199 628 C163 634 73 624 36 611 C23 607 13 599 20 592 Z"/>
+        <path d="M230 576 C250 580 280 588 305 587 C329 585 340 578 350 575 C366 590 351 600 328 604 C297 609 255 601 233 591 Z"/>
+      </g>
+      <g fill="#303646" filter="url(#tight-contact)">
+        <path d="M-70 578 C-25 578 0 579 23 580 L27 583 C-2 586 -40 584 -70 582 Z" opacity=".11"/>
+        <path d="M40 591 C65 602 94 606 124 609 C147 612 170 616 185 616 L189 619 C166 621 137 615 119 613 C89 610 61 607 40 596 Z" opacity=".13"/>
+        <path d="M164 614 Q181 618 190 615 Q202 612 208 605 L212 610 Q202 619 188 621 Q176 623 163 618 Z" opacity=".21"/>
+        <path d="M258 582 Q283 588 307 587 Q326 586 336 580 Q331 591 307 592 Q282 593 262 587 Z" opacity=".19"/>
+      </g>
+      </g></g>
+    </svg>
+
+          <canvas id="head" aria-hidden="true"></canvas>
+          <canvas id="koala-front" aria-hidden="true"></canvas>
+
+          <article class="about" aria-labelledby="about-title">
+            <img class="k3-static" src="./assets/k3/k3-original.png" alt="" width="1278" height="1230" aria-hidden="true">
+            <div class="about-kicker"><span class="about-kicker-ink">01 / ABOUT</span></div>
+            <h2 id="about-title"><span class="about-title-ink">THE WORLD IS<br> MY BUFFET.</span></h2>
+            <div class="about-grid" tabindex="0">
+              <div class="about-copy"><p>I'm Cora, born in Tianjin in 2003. I studied at YSU and now pursue my master's at NCEPU, researching zero-waste city governance and public-sector performance. Somewhere along the way, AI turned curiosity into things I could actually build.</p><p>Right now I'm exploring where work might take me, learning through vibe coding, and trying to build an entire little world for my koala.</p></div>
+              <p class="about-note">SECRETLY, I'M A LECTURER IN HUMAN NATURE.</p>
+            </div>
+            <div class="about-prompt" aria-hidden="true">AND RIGHT NOW</div>
+          </article>
+
+          <div class="period-anchor" aria-hidden="true"></div>
+
+          <article class="obsession" aria-labelledby="obsession-title">
+            <div class="obsession-kicker">CURRENT OBSESSION / 01</div>
+            <h2 id="obsession-title"><span>CURRENT</span><span>OBSESSION.</span></h2>
+            <canvas id="helmet" tabindex="-1" aria-label="Interactive cobalt racing helmet" aria-describedby="helmet-controls"></canvas>
+            <div class="obsession-copy">
+              <p>yes, you can spin it.</p>
+              <p>no, i don't sell helmets.</p>
+            </div>
+            <span id="helmet-controls" class="sr-only">Drag to rotate. Click the silver visor to open or close. Arrow keys rotate, Enter toggles the visor, Home resets the pose.</span>
+          </article>
+
+          <!-- P03.5: one editorial viewport, inherited from the live Helmet. -->
+          <section class="work" aria-labelledby="work-title" aria-hidden="true" inert>
+            <div class="work-chrome">
+            <header class="work-heading">
+              <h2 id="work-title">WORK <span>/ SELECTED PROJECTS</span></h2>
+              <span class="work-count">01—04 / WORK IN MOTION</span>
+            </header>
+            <div class="work-titles">
+              <h3 class="work-active-title" data-project="0">ZERO-WASTE<br>CITY<span>01 / RESEARCH / GOVERNANCE</span></h3>
+              <h3 class="work-active-title" data-project="1">KORA<span>02 / CHARACTER PROJECT</span></h3>
+              <h3 class="work-active-title" data-project="2">Digital Projects<span>03 / DIGITAL PROJECTS</span></h3>
+              <h3 class="work-active-title" data-project="3">AI / SKILLS<span>04 / TOOLS / EXPERIMENTS</span></h3>
+            </div>
+            <nav class="work-rail" aria-label="Selected projects">
+              <span class="work-rail-marker" aria-hidden="true"></span>
+              <ol class="work-index">
+                <li class="work-row"><button type="button" data-project="0"><span class="work-number">01</span><span class="work-name">ZERO-WASTE CITY</span><span class="work-arrow" aria-hidden="true">↗</span></button></li>
+                <li class="work-row"><button type="button" data-project="1"><span class="work-number">02</span><span class="work-name">KOALA</span><span class="work-arrow" aria-hidden="true">↗</span></button></li>
+                <li class="work-row"><button type="button" data-project="2"><span class="work-number">03</span><span class="work-name">Digital Projects</span><span class="work-arrow" aria-hidden="true">↗</span></button></li>
+                <li class="work-row"><button type="button" data-project="3"><span class="work-number">04</span><span class="work-name">AI / SKILLS</span><span class="work-arrow" aria-hidden="true">↗</span></button></li>
+              </ol>
+            </nav>
+            <div class="work-details">
+              <p data-project="0">RESEARCH / GOVERNANCE <span>A research project exploring how China's Zero-Waste City initiative turns environmental governance goals into measurable local performance.</span><span class="content-secondary">How can Zero-Waste City performance be understood, measured, and translated into better policy implementation?</span></p>
+              <p data-project="1">CHARACTER PROJECT <span>A small character project about Kora, an office koala who would also rather be anywhere else.</span></p>
+              <p data-project="2" class="dp-detail-placeholder" aria-hidden="true"></p>
+              <p data-project="3">TOOLS / EXPERIMENTS <span>A growing collection of small AI-assisted tools built for creative experiments and everyday work.</span></p>
+            </div>
+            <footer class="work-stop"><span>04 / 04</span><span>END OF SELECTED WORK</span><span>MORE, AS IT TAKES SHAPE.</span></footer>
+            </div>
+            <div class="work-preview" aria-label="Active project preview">
+              <span class="work-frame-label">SELECTED VIEW <span class="work-frame-helmet">/ CURRENT OBSESSION</span></span>
+              <div class="work-preview-crop">
+                <article class="work-world world-research" data-project="0" aria-label="Zero-Waste City Governance — ongoing research">
+                  <div class="research-top"><span>FIELDNOTES / 001</span><span>RESEARCHER</span></div>
+                  <div class="research-sheet"><span class="research-label">ZERO-WASTE CITY GOVERNANCE</span><h4>Zero-waste<br>city<br>governance.</h4><div class="research-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>QUANTITATIVE METHODS / FSQCA / NCA</p></div>
+                  <div class="research-side">PERFORMANCE / POLICY IMPLEMENTATION</div>
+                  <div class="world-foot"><span>RESEARCHER / 2025—2028</span><span>ONGOING RESEARCH</span></div>
+                </article>
+                <article class="work-world world-koala kora-pet" data-project="1" data-kora-pet aria-label="Kora desk pet — Beijing time" aria-hidden="true" inert>
+                  <div class="kp-meta"><span>KORA / A LITTLE COMPANY</span><span class="kp-clock">BEIJING TIME</span></div>
+                  <div class="kp-stage"><div class="kp-scene" role="group" aria-label="Kora’s daily life">
+                    <div class="kp-fallback">KORA</div><canvas class="kp-canvas" width="768" height="512" aria-hidden="true"></canvas>
+                    <span class="kp-target" aria-hidden="true"></span>
+                    <span class="kp-snack-source" aria-hidden="true" hidden><svg viewBox="0 0 120 78" aria-hidden="true"><defs><linearGradient id="kp-pile-gold" x1=".15" y1="0" x2=".72" y2="1"><stop stop-color="#f0ddb0"/><stop offset=".34" stop-color="#e8cd96"/><stop offset=".68" stop-color="#ddbb7b"/><stop offset="1" stop-color="#c6a066"/></linearGradient><radialGradient id="kp-pile-light" cx=".35" cy=".25" r=".8"><stop stop-color="#fff2d1" stop-opacity=".72"/><stop offset=".7" stop-color="#efdbac" stop-opacity=".12"/><stop offset="1" stop-color="#9f7a42" stop-opacity=".08"/></radialGradient><filter id="kp-pile-soft" x="-.2" y="-.5" width="1.4" height="2"><feGaussianBlur stdDeviation=".8"/></filter><linearGradient id="kp-bowl-body" x1="0" y1="0" x2=".12" y2="1"><stop stop-color="#f7f9fc"/><stop offset=".6" stop-color="#e4eaf2"/><stop offset="1" stop-color="#c8d3e1"/></linearGradient><radialGradient id="kp-bowl-inside" cx=".45" cy=".2" r=".9"><stop stop-color="#edf2f8"/><stop offset="1" stop-color="#b9c8da"/></radialGradient></defs><ellipse cx="60" cy="48" rx="34" ry="2.1" fill="#6e7480" opacity=".12" filter="url(#kp-pile-soft)"/><path d="M15 27C18 39 30 48 60 48C90 48 102 39 105 27Z" fill="url(#kp-bowl-body)" stroke="#b7c5d6" stroke-width=".65"/><ellipse cx="60" cy="27" rx="45" ry="11" fill="#f5f8fc" stroke="#b7c5d6" stroke-width=".65"/><ellipse cx="60" cy="27" rx="41" ry="8.8" fill="url(#kp-bowl-inside)"/><g data-chip="1" transform="translate(34 24) rotate(-26) scale(.72 .75)"><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-pile-gold)" stroke="#b99a66" stroke-width=".55"/><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-pile-light)"/><path d="M-22-2C-16 3-7 6 2 5C10 7 18 5 24 1" fill="none" stroke="#f7e8c5" stroke-width="1.2" opacity=".72"/><path d="M-21 2C-17 7-8 10-1 8C8 11 17 7 22 4" fill="none" stroke="#a9824c" stroke-width=".65" opacity=".4"/><g fill="#aa824c" opacity=".22"><ellipse cx="-12" cy="-4" rx=".65" ry=".45"/><ellipse cx="8" cy="-2" rx=".7" ry=".45"/><ellipse cx="-2" cy="4" rx=".5" ry=".4"/><ellipse cx="16" cy="3" rx=".5" ry=".35"/></g></g><g data-chip="2" transform="translate(65 30) rotate(8) scale(.76 .68)"><path d="M-22-1C-24-7-15-10-9-8C-2-12 5-8 12-7C19-8 24-2 22 4C21 10 13 12 7 9C1 12-7 8-13 8C-21 9-24 3-22-1Z" fill="url(#kp-pile-gold)" stroke="#b99a66" stroke-width=".55"/><path d="M-22-1C-24-7-15-10-9-8C-2-12 5-8 12-7C19-8 24-2 22 4C21 10 13 12 7 9C1 12-7 8-13 8C-21 9-24 3-22-1Z" fill="url(#kp-pile-light)"/><path d="M-22-2C-16 3-7 6 2 5C10 7 18 5 24 1" fill="none" stroke="#f7e8c5" stroke-width="1.2" opacity=".72"/><path d="M-21 2C-17 7-8 10-1 8C8 11 17 7 22 4" fill="none" stroke="#a9824c" stroke-width=".65" opacity=".4"/><g fill="#aa824c" opacity=".22"><ellipse cx="-12" cy="-4" rx=".65" ry=".45"/><ellipse cx="8" cy="-2" rx=".7" ry=".45"/><ellipse cx="-2" cy="4" rx=".5" ry=".4"/><ellipse cx="16" cy="3" rx=".5" ry=".35"/></g></g><g data-chip="3" transform="translate(86 23) rotate(-22) scale(.67 .71)"><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-pile-gold)" stroke="#b99a66" stroke-width=".55"/><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-pile-light)"/><path d="M-22-2C-16 3-7 6 2 5C10 7 18 5 24 1" fill="none" stroke="#f7e8c5" stroke-width="1.2" opacity=".72"/><path d="M-21 2C-17 7-8 10-1 8C8 11 17 7 22 4" fill="none" stroke="#a9824c" stroke-width=".65" opacity=".4"/><g fill="#aa824c" opacity=".22"><ellipse cx="-12" cy="-4" rx=".65" ry=".45"/><ellipse cx="8" cy="-2" rx=".7" ry=".45"/><ellipse cx="-2" cy="4" rx=".5" ry=".4"/><ellipse cx="16" cy="3" rx=".5" ry=".35"/></g></g><g data-chip="4" transform="translate(40 17) rotate(28) scale(.72 .78)"><path d="M-22-1C-24-7-15-10-9-8C-2-12 5-8 12-7C19-8 24-2 22 4C21 10 13 12 7 9C1 12-7 8-13 8C-21 9-24 3-22-1Z" fill="url(#kp-pile-gold)" stroke="#b99a66" stroke-width=".55"/><path d="M-22-1C-24-7-15-10-9-8C-2-12 5-8 12-7C19-8 24-2 22 4C21 10 13 12 7 9C1 12-7 8-13 8C-21 9-24 3-22-1Z" fill="url(#kp-pile-light)"/><path d="M-22-2C-16 3-7 6 2 5C10 7 18 5 24 1" fill="none" stroke="#f7e8c5" stroke-width="1.2" opacity=".72"/><path d="M-21 2C-17 7-8 10-1 8C8 11 17 7 22 4" fill="none" stroke="#a9824c" stroke-width=".65" opacity=".4"/><g fill="#aa824c" opacity=".22"><ellipse cx="-12" cy="-4" rx=".65" ry=".45"/><ellipse cx="8" cy="-2" rx=".7" ry=".45"/><ellipse cx="-2" cy="4" rx=".5" ry=".4"/><ellipse cx="16" cy="3" rx=".5" ry=".35"/></g></g><g data-chip="5" transform="translate(78 13) rotate(16) scale(.62 .69)"><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-pile-gold)" stroke="#b99a66" stroke-width=".55"/><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-pile-light)"/><path d="M-22-2C-16 3-7 6 2 5C10 7 18 5 24 1" fill="none" stroke="#f7e8c5" stroke-width="1.2" opacity=".72"/><path d="M-21 2C-17 7-8 10-1 8C8 11 17 7 22 4" fill="none" stroke="#a9824c" stroke-width=".65" opacity=".4"/><g fill="#aa824c" opacity=".22"><ellipse cx="-12" cy="-4" rx=".65" ry=".45"/><ellipse cx="8" cy="-2" rx=".7" ry=".45"/><ellipse cx="-2" cy="4" rx=".5" ry=".4"/><ellipse cx="16" cy="3" rx=".5" ry=".35"/></g></g><path d="M15 27C18 39 30 48 60 48C90 48 102 39 105 27C99 34 79 38 60 38C41 38 21 34 15 27Z" fill="url(#kp-bowl-body)" stroke="#bac8d8" stroke-width=".65"/><path d="M16 27C22 34 40 37 60 37C80 37 98 34 104 27" fill="none" stroke="#f9fbfd" stroke-width="2.1" stroke-linecap="round"/><path d="M35 44C49 47 71 47 85 44" fill="none" stroke="#b9c6d7" stroke-width=".65" opacity=".45"/></svg></span>
+                    <button type="button" class="kp-object kp-leaf" aria-label="Feed Kora eucalyptus. Drag to her mouth, or press Enter." disabled><svg class="kp-eucalyptus-icon" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="kp-green" x2="1" y2="1"><stop stop-color="#b6c8ac"/><stop offset=".48" stop-color="#6c9480"/><stop offset="1" stop-color="#456e62"/></linearGradient></defs><path d="M20 72Q43 45 83 12" stroke="#748975" stroke-width="2" fill="none"/><g fill="url(#kp-green)" stroke="#789583" stroke-width=".6"><path d="M34 58C12 56 11 31 15 19C31 27 40 40 34 58Z"/><path d="M35 57C43 36 69 37 82 41C69 57 48 66 35 57Z"/><path d="M55 37C35 32 35 13 40 3C52 8 59 20 55 37Z"/><path d="M58 36C66 17 84 14 96 18C87 33 72 43 58 36Z"/></g><g fill="none" stroke="#d4ddc8" stroke-width=".75" opacity=".65"><path d="M16 21Q20 43 34 58M37 56L79 42M41 6L55 37M60 35L92 20"/></g></svg><svg class="kp-chip-icon" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="kp-drag-chip-gold" x1=".15" y1="0" x2=".72" y2="1"><stop stop-color="#f0ddb0"/><stop offset=".34" stop-color="#e8cd96"/><stop offset=".68" stop-color="#ddbb7b"/><stop offset="1" stop-color="#c6a066"/></linearGradient><radialGradient id="kp-drag-chip-light" cx=".35" cy=".25" r=".8"><stop stop-color="#fff2d1" stop-opacity=".72"/><stop offset=".7" stop-color="#efdbac" stop-opacity=".12"/><stop offset="1" stop-color="#9f7a42" stop-opacity=".08"/></radialGradient><filter id="kp-drag-chip-soft" x="-.2" y="-.5" width="1.4" height="2"><feGaussianBlur stdDeviation=".8"/></filter></defs><ellipse class="kp-chip-contact" cx="50" cy="47" rx="23" ry="3" fill="#78694f" opacity=".1" filter="url(#kp-drag-chip-soft)"/><g transform="translate(50 39) rotate(-9) scale(1.26 .9)"><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-drag-chip-gold)" stroke="#b99a66" stroke-width=".55"/><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-drag-chip-light)"/><path d="M-22-2C-16 3-7 6 2 5C10 7 18 5 24 1" fill="none" stroke="#f7e8c5" stroke-width="1.2" opacity=".72"/><path d="M-21 2C-17 7-8 10-1 8C8 11 17 7 22 4" fill="none" stroke="#a9824c" stroke-width=".65" opacity=".4"/><g fill="#aa824c" opacity=".22"><ellipse cx="-12" cy="-4" rx=".65" ry=".45"/><ellipse cx="8" cy="-2" rx=".7" ry=".45"/><ellipse cx="-2" cy="4" rx=".5" ry=".4"/><ellipse cx="16" cy="3" rx=".5" ry=".35"/></g></g></svg><span class="kp-focus-label">ENTER / FEED</span></button>
+                    <button type="button" class="kp-object kp-head" aria-label="Pet Kora. Stroke her head, hold gently, or press Enter." disabled><span class="kp-focus-label">ENTER / PET</span></button>
+                    <button type="button" class="kp-object kp-can" aria-label="Clean the empty aluminum can" disabled hidden><svg viewBox="0 0 80 70" aria-hidden="true"><defs><linearGradient id="kp-metal" x2="0" y2="1"><stop stop-color="#e1e6ed"/><stop offset=".18" stop-color="#f8fafd"/><stop offset=".5" stop-color="#a9b3c0"/><stop offset=".66" stop-color="#f1f3f6"/><stop offset="1" stop-color="#9ca8b7"/></linearGradient></defs><g transform="translate(7 14) rotate(16 32 22)"><path d="M7 6L23 4L31 9L39 4L59 7L61 36L39 37L31 33L24 37L7 35Z" fill="url(#kp-metal)" stroke="#929daa" stroke-width="1"/><path d="M27 7L23 18L36 25L29 34M40 6L36 16L43 21" fill="none" stroke="#abb4bf"/><ellipse cx="59" cy="21" rx="6" ry="15" fill="#c7cfd9" stroke="#8e99a8"/><ellipse cx="59" cy="21" rx="3.5" ry="11" fill="#e4e8ee" stroke="#a4afbc"/><ellipse cx="60" cy="24" rx="1.5" ry="4" fill="#7c8b9e"/><path d="M58 14L61 17L59 20" fill="none" stroke="#8290a2"/></g></svg><span class="kp-focus-label">ENTER / CLEAN</span></button>
+                    <span class="kp-food" aria-hidden="true" hidden><svg class="kp-eucalyptus-icon" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="kp-food-green" x2="1" y2="1"><stop stop-color="#b6c8ac"/><stop offset=".48" stop-color="#6c9480"/><stop offset="1" stop-color="#456e62"/></linearGradient></defs><path d="M20 72Q43 45 83 12" stroke="#748975" stroke-width="2" fill="none"/><g fill="url(#kp-food-green)" stroke="#789583" stroke-width=".6"><path d="M34 58C12 56 11 31 15 19C31 27 40 40 34 58Z"/><path d="M35 57C43 36 69 37 82 41C69 57 48 66 35 57Z"/><path d="M55 37C35 32 35 13 40 3C52 8 59 20 55 37Z"/><path d="M58 36C66 17 84 14 96 18C87 33 72 43 58 36Z"/></g><g fill="none" stroke="#d4ddc8" stroke-width=".75" opacity=".65"><path d="M16 21Q20 43 34 58M37 56L79 42M41 6L55 37M60 35L92 20"/></g></svg><svg class="kp-chip-icon" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="kp-eaten-chip-gold" x1=".15" y1="0" x2=".72" y2="1"><stop stop-color="#f0ddb0"/><stop offset=".34" stop-color="#e8cd96"/><stop offset=".68" stop-color="#ddbb7b"/><stop offset="1" stop-color="#c6a066"/></linearGradient><radialGradient id="kp-eaten-chip-light" cx=".35" cy=".25" r=".8"><stop stop-color="#fff2d1" stop-opacity=".72"/><stop offset=".7" stop-color="#efdbac" stop-opacity=".12"/><stop offset="1" stop-color="#9f7a42" stop-opacity=".08"/></radialGradient><filter id="kp-eaten-chip-soft" x="-.2" y="-.5" width="1.4" height="2"><feGaussianBlur stdDeviation=".8"/></filter></defs><ellipse class="kp-chip-contact" cx="50" cy="47" rx="23" ry="3" fill="#78694f" opacity=".1" filter="url(#kp-eaten-chip-soft)"/><g transform="translate(50 39) rotate(-9) scale(1.26 .9)"><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-eaten-chip-gold)" stroke="#b99a66" stroke-width=".55"/><path d="M-23-2C-22-8-15-11-8-9C-4-12 3-10 9-8C16-10 22-4 24 1C25 7 18 11 11 9C5 13-2 10-8 9C-15 11-24 5-23-2Z" fill="url(#kp-eaten-chip-light)"/><path d="M-22-2C-16 3-7 6 2 5C10 7 18 5 24 1" fill="none" stroke="#f7e8c5" stroke-width="1.2" opacity=".72"/><path d="M-21 2C-17 7-8 10-1 8C8 11 17 7 22 4" fill="none" stroke="#a9824c" stroke-width=".65" opacity=".4"/><g fill="#aa824c" opacity=".22"><ellipse cx="-12" cy="-4" rx=".65" ry=".45"/><ellipse cx="8" cy="-2" rx=".7" ry=".45"/><ellipse cx="-2" cy="4" rx=".5" ry=".4"/><ellipse cx="16" cy="3" rx=".5" ry=".35"/></g></g></svg></span>
+                  </div></div>
+                  <span class="kp-status">ON BEIJING TIME</span><p class="kp-caption" role="status" aria-live="polite" aria-atomic="true"></p>
+                <div class="kp-cloud" hidden><template><div id="house">
+ <section id="room" aria-busy="true">
+  <canvas width="1536" height="1024" aria-hidden="true"></canvas>
+  <div id="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>
+  <div id="lamp" aria-hidden="true"></div>
+  <button class="spot" id="kora"></button>
+  <button class="spot supply" id="bowl"></button>
+  <div id="items"></div>
+  <div id="speech" role="status" hidden></div>
+  <button id="retry" hidden></button>
+ </section>
+</div></template></div>
+                </article>
+                <article class="work-world world-cora content-websites digital-projects" data-project="2" aria-label="Digital Projects"></article>
+                <article class="work-world world-skills" data-project="3" aria-label="AI / Skills — creative and recruiting tools">
+                  <div class="skills-top"><span>UTILITY INDEX</span><span>TOOLS / 005</span></div>
+                  <div class="skills-symbol skills-tool-cluster" aria-hidden="true">
+                    <svg viewBox="0 0 1173 1341" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <image href="./assets/skills-weird-toolbox-v1.png" width="1173" height="1341" />
+                    </svg>
+                  </div>
+                  <div class="skills-list">
+                    <a href="https://github.com/Corakong2003/egg-character-generator" target="_blank" rel="noopener noreferrer"><small>01 / IMAGE TRANSFORMATION · IMAGE SKILL</small><strong>EGG DOUBAO 3.0 ↗</strong><span>Turns people and animals into soft, egg-shaped Doubao-style characters.</span></a>
+                    <a href="https://github.com/Corakong2003/generate-person-kuchipatchi" target="_blank" rel="noopener noreferrer"><small>02 / CHARACTER GENERATION · IMAGE SKILL</small><strong>BIG-MOUTH JI ↗</strong><span>Transforms a portrait into a playful big-mouth character illustration.</span></a>
+                    <a href="https://github.com/Corakong2003/enterprise-candidate-recommendation" target="_blank" rel="noopener noreferrer"><small>03 / RECRUITING TOOL · RECRUITING SKILL</small><strong>CANDIDATE<br> RECOMMENDATION WRITER ↗</strong><span>Turns hiring requirements and candidate information into focused recruiter recommendation notes.</span></a>
+                    <a href="https://github.com/Corakong2003/generate-face-baozi" target="_blank" rel="noopener noreferrer"><small>04 / IMAGE EDITING · CODEX SKILL</small><strong>FACE BAOZI ↗</strong><span>Blends facial features from a person or animal photo into a steamed bun. A generative image-editing workflow, not pixel-perfect face replacement.</span></a>
+                    <a href="https://github.com/Corakong2003/yuegao" target="_blank" rel="noopener noreferrer"><small>05 / LOCAL APPLICATION · DOCX WORKFLOW</small><strong>YUEGAO ↗</strong><span>Compare two DOCX drafts, highlight and annotate, edit text, and export Word. Runs locally with your own documents; this repository is not an online editor.</span></a>
+                  </div>
+                  <div class="world-foot"><span>TOOLS TO MAKE THINGS.</span><span>CREATIVE EXPERIMENTS / EVERYDAY WORK</span></div>
+                </article>
+                <!-- P05.4: the poster lives inside the one real preview crop. -->
+                <section class="ending" id="ending" aria-labelledby="ending-title">
+        <div class="ending-scene">
+          <h2 id="ending-title"><span><b>OK,</b></span><span><b>THAT'S</b></span><span><b>ENOUGH</b></span><span><b>ABOUT ME.</b></span></h2>
+          <nav class="ending-contact" aria-label="Contact" aria-hidden="true" inert>
+<button type="button" class="ending-contact-toggle" aria-expanded="false" aria-controls="ending-contact-links"><span>Get in touch</span><span aria-hidden="true">↗</span></button>
+<div class="ending-contact-links" id="ending-contact-links" hidden inert>
+            <a href="mailto:kongweijiakk@163.com">EMAIL</a>
+            <a href="https://github.com/Corakong2003" target="_blank" rel="noopener noreferrer">GITHUB PROFILE</a>
+            <a href="./assets/content-v1/cora-resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume — PDF">RESUME</a>
+          
+</div>
+</nav>
+          <button class="ending-return" type="button" aria-label="Back to top" aria-hidden="true" inert>
+            <span class="ending-koala-peek" aria-hidden="true">
+              <img class="ending-koala-sleepy" src="./assets/p055/koala-sleepy-v1.png" alt="" width="1600" height="960" draggable="false" />
+              <img class="ending-koala-awake" src="./assets/p055/koala-peek-v1.png" alt="" width="1600" height="960" draggable="false" />
+            </span>
+            <span class="ending-return-label" aria-hidden="true">BACK TO TOP</span>
+          </button>
+        </div>
+      </section>
+              </div>
+            </div>
+            <!-- P04.4: an optional little status window, launched inside WORK. -->
+            <div class="work-now" data-open="false" data-instant="false" data-closing="false" aria-hidden="true" inert>
+              <aside class="now-window" id="right-now-popup" role="dialog" aria-modal="false" aria-labelledby="now-title" aria-describedby="now-note" aria-hidden="true" inert>
+                <header class="now-titlebar">
+                  <h2 id="now-title"><span aria-hidden="true">●</span> RIGHT NOW!!!</h2>
+                  <button class="now-close" type="button" aria-label="Close Right Now"><span aria-hidden="true">×</span></button>
+                </header>
+                <div class="now-content">
+                  <div class="now-micro"><span>PERSONAL STATUS / 01</span><span><i aria-hidden="true"></i> ONLINE</span></div>
+                  <div class="now-status">
+                    <dl class="now-building"><dt>BUILDING</dt><dd>CORA.COM /<br> SMALL AI SKILLS</dd></dl>
+                    <div class="now-pair">
+                      <dl class="now-writing"><dt>WRITING</dt><dd>PAPERS /<br> MASTER'S THESIS</dd></dl>
+                      <dl class="now-learning"><dt>LEARNING</dt><dd>AI / AGENTS / BOTS</dd></dl>
+                    </div>
+                    <div class="now-pair now-pair-last">
+                      <dl class="now-listening"><dt>LISTENING</dt><dd><button class="now-track" type="button" data-rn-track="0" aria-pressed="false" aria-controls="now-music"><span class="now-song">Nicole Kidman</span> <span class="now-artist">— ADÉLA</span></button><button class="now-track" type="button" data-rn-track="1" aria-pressed="false" aria-controls="now-music"><span class="now-song">360</span> <span class="now-artist">— Charli xcx</span></button><button class="now-track" type="button" data-rn-track="2" aria-pressed="false" aria-controls="now-music"><span class="now-song">Sports car</span> <span class="now-artist">— Tate McRae</span></button><button class="now-track" type="button" data-rn-track="3" aria-pressed="false" aria-controls="now-music"><span class="now-song">Ain’t In LA</span> <span class="now-artist">— ADÉLA</span></button></dd></dl>
+                      <dl class="now-obsessed"><dt>OBSESSED</dt><dd>F1 / PERLER BEADS</dd></dl>
+                    </div>
+                  </div>
+                  <section class="now-music" id="now-music" translate="no" hidden></section>
+                  <dl class="now-updated"><dt>LAST UPDATED</dt><dd>24 OCT 2026</dd></dl>
+                  <p class="now-note" id="now-note">CURRENTLY TRUE. PROBABLY TEMPORARY.</p>
+                </div>
+              </aside>
+              <button class="now-trigger" type="button" aria-label="Open Right Now" aria-expanded="false" aria-controls="right-now-popup" aria-haspopup="dialog">
+                <span class="now-star" aria-hidden="true">✦</span><span class="now-trigger-label">RIGHT NOW</span><span class="now-star" aria-hidden="true">✦</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="progress" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      <div class="noscript">CORA Studio is a personal digital playground built with AI, exploring research, creative coding, characters, tools, and whatever I'm curious about next.</div>
+    </noscript>
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/SplitText.min.js"></script>
+    <script src="./i18n.js"></script>
+    <script src="./helmet-annotations.js?v=content-v1"></script>
+    <script src="./helmet-interaction.js?v=p02d1-polish"></script>
+    <script src="./k3-idle.js"></script>
+    <script src="./koala-portal.js?v=k3-integration-1"></script>
+    <script src="./work-transition.js?v=p035"></script>
+    <script src="./work-fold.js?v=music-v2"></script>
+    <script src="./right-now-music.js?v=3"></script>
+    <script src="./ending-transition.js?v=perf-v12-r7"></script>
+    <script src="./pool-curtain.js?v=work-pool-v8"></script>
+    <script src="./experience.js?v=10"></script>
+    <script src="./work-pool.js?v=digital-projects-v3-1"></script>
+<script>
+if(new URLSearchParams(location.search).has('perf')){(()=>{
+ const samples={},cpu={},calls={},badFrames=[];let currentCosts={},currentCallIndices={},running=false,automatic=false,last=0,started=0,cachedSection='init',routeMax=0;
+ const cacheRoute=()=>{routeMax=Math.max(0,document.documentElement.scrollHeight-innerHeight)};addEventListener('resize',cacheRoute,{passive:true});
+ const loafs=[],loafSupported=typeof PerformanceObserver==='function'&&PerformanceObserver.supportedEntryTypes.includes('long-animation-frame');let captureStop=Infinity;const loafEnabled=loafSupported&&!new URLSearchParams(location.search).has('no-loaf');
+ function keepLoaf(e){loafs.push({startTime:e.startTime,duration:e.duration,blockingDuration:e.blockingDuration,renderStart:e.renderStart,styleAndLayoutStart:e.styleAndLayoutStart,scripts:Array.from(e.scripts||[],v=>({startTime:v.startTime,duration:v.duration,forcedStyleAndLayoutDuration:v.forcedStyleAndLayoutDuration,executionStart:v.executionStart,invoker:v.invoker,invokerType:v.invokerType,sourceURL:v.sourceURL,sourceFunctionName:v.sourceFunctionName}))});if(loafs.length>400)loafs.shift()}
+ const loafObserver=loafEnabled?new PerformanceObserver(list=>{for(const e of list.getEntries())keepLoaf(e)}):null;loafObserver?.observe({type:'long-animation-frame',buffered:true});
+ const panel=document.createElement('div');panel.id='perf-panel';panel.style='position:fixed;z-index:99999;right:8px;top:48px;background:white;color:black;font:12px monospace;padding:8px;max-height:45vh;max-width:520px;overflow:auto';
+ panel.innerHTML='<button id="perf-run">Run 36s full route</button><button id="perf-manual">Start manual capture</button><button id="perf-report">Stop and report</button><pre id="perf-output">Ready</pre>';document.body.append(panel);
+
+
+ const stats=a=>{a=[...a].sort((a,b)=>a-b);return {n:a.length,p50:a[Math.floor(a.length*.5)]||0,p95:a[Math.floor(a.length*.95)]||0,p99:a[Math.floor(a.length*.99)]||0,max:a.at(-1)||0,over33:a.filter(v=>v>33.5).length,over50:a.filter(v=>v>50).length,over100:a.filter(v=>v>100).length}};
+ const sectionFromY=y=>y<2.9?'Opening':y<3.75?'About':y<5.5?'Helmet':y<8?'Work':'Ending';
+ function record(label,cost,at=performance.now()-cost){const entry=calls[label]??={total:0,first:{at,cost},last:null};entry.total++;entry.last={at,cost};if(running){(cpu[label+':'+cachedSection]??=[]).push(cost);currentCosts[label]=cost;currentCallIndices[label]=entry.total;}}
+ const api=window.CoraPerf={record,call(label,fn,args=[],owner=null){if(typeof fn!=='function')return undefined;const at=performance.now();try{return fn?.apply(owner,args)}finally{record(label,performance.now()-at,at)}},wrapNamed(obj,name,label){if(!obj?.[name])return;const original=obj[name];obj[name]=function(...a){return api.call(label,original,a,this)}},report(){for(const e of loafObserver?.takeRecords()||[])keepLoaf(e);document.querySelector('#perf-output').textContent=JSON.stringify({diagnostic:'clean-r9',mode:new URLSearchParams(location.search).has('before')?'before':'after',route:automatic?'36s-auto':'manual',size:[innerWidth,innerHeight,devicePixelRatio],hidden:document.hidden,helmetWarm:document.querySelector('#helmet')?.dataset.helmetWarm,loafSupported,loafEnabled,loafs:loafs.filter(e=>e.startTime>=started&&e.startTime<=captureStop),badFrames,calls,geometryError:document.documentElement.dataset.perfGeometryError,projection:document.documentElement.dataset.perfProjection,gpu:document.documentElement.dataset.perfGpu,frames:Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,stats(v)])),cpu:Object.fromEntries(Object.entries(cpu).map(([k,v])=>[k,stats(v)]))},null,1)}};
+ for(const [obj,name,label] of [[window.CoraWork,'sample','workSample'],[window.CoraWork,'render','workRender'],[window.CoraFold,'render','foldRender'],[window.CoraEnding,'render','endingRender'],[window.CoraPoolTransition,'evaluate','curtainEvaluate'],[window.CoraPoolTransition,'apply','curtainApply'],[window.CoraPoolTransition,'setLetters','curtainSetLetters'],[window.CoraPoolSchedule,'frame','poolSchedule']])api.wrapNamed(obj,name,label);
+ function start(auto){for(const k in samples)delete samples[k];for(const k in cpu)delete cpu[k];badFrames.length=0;currentCosts={};currentCallIndices={};cacheRoute();running=true;automatic=auto;last=0;started=performance.now();captureStop=Infinity;if(auto)scrollTo(0,0);document.querySelector('#perf-output').textContent='Running';}
+ document.querySelector('#perf-run').onclick=()=>start(true);document.querySelector('#perf-manual').onclick=()=>start(false);document.querySelector('#perf-report').onclick=()=>{running=false;captureStop=performance.now();api.report()};
+ if(new URLSearchParams(location.search).has('entry-helmet'))scrollTo(0,5.05*innerHeight);
+ if(new URLSearchParams(location.search).has('capture-load')){start(false);setTimeout(()=>{running=false;captureStop=performance.now();api.report()},3000);}
+ function frame(t){if(running){const elapsed=t-started,frameY=scrollY/innerHeight,key=sectionFromY(frameY);cachedSection=key;if(last){(samples[key]??=[]).push(t-last);if(t-last>50&&badFrames.length<100)badFrames.push({elapsed:+elapsed.toFixed(1),interval:+(t-last).toFixed(1),y:+frameY.toFixed(3),section:key,costs:currentCosts,callIndices:currentCallIndices});}currentCosts={};currentCallIndices={};last=t;if(automatic){const max=routeMax;let y;if(elapsed<18000)y=max*elapsed/18000;else if(elapsed<30000)y=max*(1-(elapsed-18000)/12000);else y=max*((elapsed-30000)%2000)/2000;scrollTo(0,y);if(elapsed>=36000){running=false;captureStop=performance.now();api.report()}}}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+})();}
+</script>
+
+    <script src="./app.js?v=integrated-v1-r2"></script>
+    <script src="./kora/kora-motion.js?christmas-2026-v18"></script>
+    <script src="./kora/kora-desk-pet.js?cloud-house-v5"></script>
+    <script src="./text-motion.js"></script>
+      <script src="./twin-content.js"></script><script src="./twin-client.js"></script><script src="./twin-ime.js"></script>
+    <script src="./ending-local.js"></script><script src="./twin.js"></script>
+  <script src="./digital-projects.js"></script></body>
+</html>
